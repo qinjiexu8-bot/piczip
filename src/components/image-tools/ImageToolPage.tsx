@@ -1,3 +1,4 @@
+import { PizynAdLayout } from "@/components/site/PizynAdLayout";
 import { canvasGuidePath } from "@/lib/guides/canvas-guides";
 import canvasMessages from "@/lib/image-tools/canvas-messages.json";
 import Link from "next/link";
@@ -15,11 +16,11 @@ import { toolCatalog } from "@/lib/image-tools/catalog";
 import type { ToolKind } from "@/lib/image-tools/types";
 export function ImageToolPage({ tool, locale }: { tool: ToolKind; locale: Locale }) {
   const [title, description] = toolCatalog[tool][locale];
-  return <div className="grain flex min-h-screen flex-col overflow-x-clip"><Header /><main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-7 sm:px-8">
+  return <div className="grain flex min-h-screen flex-col overflow-x-clip"><Header /><PizynAdLayout locale={locale}><main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-7 sm:px-8">
     <ToolIntro title={title} description={description} />
     <ImageToolApp key={`${tool}-${locale}`} tool={tool} locale={locale} /><ToolLinks locale={locale} current={tool} />
     {(tool === "padding" || tool === "mosaic") && <aside className="my-6 rounded-xl border border-black/10 bg-white p-5"><Link className="text-teal-700 underline underline-offset-4" href={localePath(canvasGuidePath(tool), locale)}>{canvasMessages[locale][tool].guide} →</Link></aside>}
     {tool === "watermark" && <aside className="my-6 rounded-xl border border-black/10 bg-white p-5"><Link className="text-teal-700 underline underline-offset-4" href={localePath(watermarkGuidePath,locale)}>{watermarkMessages[locale].guide} →</Link></aside>}
     {tool === "crop" && <CropRelatedLinks locale={locale} fromTool />}
-  </main><SiteFooter locale={locale} /></div>;
+  </main></PizynAdLayout><SiteFooter locale={locale} /></div>;
 }

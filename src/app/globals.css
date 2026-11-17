@@ -550,3 +550,32 @@ html[lang="ja"] { --font-sans: var(--font-noto-sans), "Hiragino Sans", "Hiragino
   .pizyn-promo-inner { padding: 10px 20px; gap: 8px 12px; flex-wrap: wrap; justify-content: space-between; }
   .pizyn-promo p { order: 3; flex-basis: 100%; font-size: 11px; }
 }
+
+.pizyn-ad-layout { width: 100%; max-width: 1152px; margin-inline: auto; flex: 1; }
+.pizyn-ad-layout > main { min-width: 0; }
+.pizyn-ad-rail { padding: 12px 32px 32px; }
+.pizyn-ad-stack { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.pizyn-ad-heading { grid-column: 1 / -1; font-size: 11px; color: var(--muted); letter-spacing: .05em; }
+.pizyn-image-ad { display: block; max-width: 400px; border: 1px solid #dce5db; border-radius: 16px; overflow: hidden; background: #fff; text-decoration: none; transition: border-color .2s; }
+.pizyn-image-ad:hover { border-color: #578b72; }
+.pizyn-image-ad:focus-visible { outline: 2px solid #087f6b; outline-offset: 4px; }
+.pizyn-ad-art { position: relative; aspect-ratio: 1; overflow: hidden; background: #e8efe5; }
+.pizyn-ad-art img { width: 100%; height: 100%; object-fit: cover; }
+.pizyn-ad-art > span { position: absolute; top: 12px; left: 12px; padding: 3px 8px; border-radius: 5px; background: #ffffffe6; color: #173f35; font-size: 12px; font-weight: 650; }
+.pizyn-ad-copy { padding: 17px; }
+.pizyn-ad-copy h2 { font-size: 16px; font-weight: 600; line-height: 1.5; }
+.pizyn-ad-copy p { font-size: 12px; line-height: 1.8; color: var(--muted); margin-top: 7px; }
+.pizyn-ad-link { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #e2e9df; margin-top: 16px; padding-top: 12px; font-size: 12px; color: #087f6b; font-weight: 600; }
+@media (min-width: 1440px) {
+ .pizyn-ad-layout { max-width: 1436px; display: grid; grid-template-columns: minmax(0,1152px) 220px; gap: 16px; padding-right: 32px; }
+ .pizyn-ad-rail { padding: 26px 0 32px; }
+ .pizyn-ad-stack { grid-template-columns: 1fr; position: sticky; top: calc(var(--site-header-height) + 20px); max-height: calc(100dvh - var(--site-header-height) - 40px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #b7cbbb transparent; }
+}
+@media (max-width: 639px) {
+ .pizyn-ad-rail { padding-inline: 20px; }
+ .pizyn-ad-stack { grid-template-columns: 1fr; position: static; max-height: none; overflow: visible; }
+ .pizyn-image-ad { max-width: none; display: grid; grid-template-columns: 38% minmax(0,1fr); }
+ .pizyn-ad-art { aspect-ratio: auto; min-height: 160px; }
+ .pizyn-ad-copy { padding: 12px; }
+ .pizyn-ad-copy h2 { font-size: 14px; }
+}
