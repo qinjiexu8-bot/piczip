@@ -1,7 +1,7 @@
 import { guideSlugs } from "@/lib/guides/guide-slugs";
 import { addedLocales, isLocale, type Locale } from "./config";
 /** Pages available in Spanish, Brazilian Portuguese and Japanese. Chinese availability is listed separately below. */
-export const multilingualRoutes = ["/", "/heic-to-jpg", "/images-to-pdf", "/batch-workflow", "/pad-image", "/mosaic-image", "/watermark-image", "/resize-image", "/crop-image", "/convert-image", "/stitch-images", "/faq", "/about", "/tools", "/guide", ...guideSlugs.map(slug => `/guides/${slug}`)] as const;
+export const multilingualRoutes = ["/", "/compress-image-to-50kb", "/compress-image-to-100kb", "/heic-to-jpg", "/images-to-pdf", "/batch-workflow", "/pad-image", "/mosaic-image", "/watermark-image", "/resize-image", "/crop-image", "/convert-image", "/stitch-images", "/faq", "/about", "/tools", "/guide", ...guideSlugs.map(slug => `/guides/${slug}`)] as const;
 
 
 export const localizedEnglishRoutes = [

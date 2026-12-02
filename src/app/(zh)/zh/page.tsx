@@ -18,10 +18,11 @@ export default function Page() {
           "压缩 JPG、PNG、WebP，按需设置目标大小和画质，支持单张或批量 ZIP 下载。",
         popularTitle: "常用图片压缩任务",
         popularLinks: [
+          ["图片压缩到 50KB", "/zh/compress-image-to-50kb"],
           ["图片压缩到 100KB", "/zh/compress-image-to-100kb"],
+          ["批量图片压缩", "/zh/batch-image-compressor"],
           ["图片压缩到 200KB", "/zh/compress-image-to-200kb"],
           ["压缩 JPG", "/zh/compress-jpg"],
-          ["批量图片压缩", "/zh/batch-image-compressor"],
           ["压缩 PNG", "/zh/compress-png"],
           ["压缩 WebP", "/zh/compress-webp"],
         ],

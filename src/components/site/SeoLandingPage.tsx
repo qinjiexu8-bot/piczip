@@ -1,5 +1,7 @@
 import { ToolIntro } from "@/components/site/ToolIntro";
 import Link from "next/link";
+import type { Locale } from "@/lib/i18n/config";
+import { localePath } from "@/lib/i18n/routes";
 import { CompressorApp } from "@/components/compressor/CompressorApp";
 import { Breadcrumb } from "@/components/site/Breadcrumb";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -11,7 +13,7 @@ type SeoLandingPageProps = {
   bullets: string[];
   guideTitle: string;
   guide: string[];
-  locale?: "en" | "zh";
+  locale?: Locale;
   breadcrumbLabel: string;
   compressorDefaults?: {
     targetKb?: number;
@@ -34,6 +36,79 @@ type SeoLandingPageProps = {
   }>;
 };
 
+const localeUi: Record<
+  Locale,
+  { faq: string; related: string; step: string; tools: Array<[string, string]> }
+> = {
+  en: {
+    faq: "FAQ",
+    related: "Related compression tasks",
+    step: "Step",
+    tools: [
+      ["Compress JPG", "/compress-jpg"],
+      ["Compress PNG", "/compress-png"],
+      ["Compress WebP", "/compress-webp"],
+      ["Compress image to 50KB", "/compress-image-to-50kb"],
+      ["Compress image to 100KB", "/compress-image-to-100kb"],
+      ["Batch image compressor", "/batch-image-compressor"],
+      ["Compress without upload", "/compress-image-without-upload"],
+    ],
+  },
+  zh: {
+    faq: "常见问题",
+    related: "相关压缩任务",
+    step: "步骤",
+    tools: [
+      ["压缩 JPG", "/zh/compress-jpg"],
+      ["压缩 PNG", "/zh/compress-png"],
+      ["压缩 WebP", "/zh/compress-webp"],
+      ["图片压缩到 50KB", "/zh/compress-image-to-50kb"],
+      ["图片压缩到 100KB", "/zh/compress-image-to-100kb"],
+      ["批量图片压缩", "/zh/batch-image-compressor"],
+      ["不上传图片压缩", "/zh/compress-image-without-upload"],
+    ],
+  },
+  es: {
+    faq: "Preguntas frecuentes",
+    related: "Herramientas relacionadas",
+    step: "Paso",
+    tools: [
+      ["Comprimir a 50 KB", "/es/compress-image-to-50kb"],
+      ["Comprimir a 100 KB", "/es/compress-image-to-100kb"],
+      ["Cambiar tamaño", "/es/resize-image"],
+      ["Convertir formato", "/es/convert-image"],
+      ["Recortar imagen", "/es/crop-image"],
+      ["Imágenes a PDF", "/es/images-to-pdf"],
+    ],
+  },
+  "pt-br": {
+    faq: "Perguntas frequentes",
+    related: "Ferramentas relacionadas",
+    step: "Etapa",
+    tools: [
+      ["Comprimir para 50 KB", "/pt-br/compress-image-to-50kb"],
+      ["Comprimir para 100 KB", "/pt-br/compress-image-to-100kb"],
+      ["Redimensionar imagem", "/pt-br/resize-image"],
+      ["Converter formato", "/pt-br/convert-image"],
+      ["Recortar imagem", "/pt-br/crop-image"],
+      ["Imagens para PDF", "/pt-br/images-to-pdf"],
+    ],
+  },
+  ja: {
+    faq: "よくある質問",
+    related: "関連ツール",
+    step: "手順",
+    tools: [
+      ["画像を50KB以下に圧縮", "/ja/compress-image-to-50kb"],
+      ["画像を100KB以下に圧縮", "/ja/compress-image-to-100kb"],
+      ["画像リサイズ", "/ja/resize-image"],
+      ["形式変換", "/ja/convert-image"],
+      ["画像切り抜き", "/ja/crop-image"],
+      ["画像をPDFに変換", "/ja/images-to-pdf"],
+    ],
+  },
+};
+
 export function SeoLandingPage({
   title,
   description,
@@ -47,30 +122,12 @@ export function SeoLandingPage({
   compressorDefaults,
   relatedGuides = [],
 }: SeoLandingPageProps) {
-  const isChinese = locale === "zh";
+  const ui = localeUi[locale];
   const labels = {
-    faq: isChinese ? "常见问题" : "FAQ",
-    related: isChinese ? "相关压缩任务" : "Related compression tasks",
+    faq: ui.faq,
+    related: ui.related,
   };
-  const relatedTools = isChinese
-    ? [
-        ["压缩 JPG", "/zh/compress-jpg"],
-        ["压缩 PNG", "/zh/compress-png"],
-        ["压缩 WebP", "/zh/compress-webp"],
-        ["图片压缩到 50KB", "/zh/compress-image-to-50kb"],
-        ["图片压缩到 100KB", "/zh/compress-image-to-100kb"],
-        ["批量图片压缩", "/zh/batch-image-compressor"],
-        ["不上传图片压缩", "/zh/compress-image-without-upload"],
-      ]
-    : [
-        ["Compress JPG", "/compress-jpg"],
-        ["Compress PNG", "/compress-png"],
-        ["Compress WebP", "/compress-webp"],
-        ["Compress image to 50KB", "/compress-image-to-50kb"],
-        ["Compress image to 100KB", "/compress-image-to-100kb"],
-        ["Batch image compressor", "/batch-image-compressor"],
-        ["Compress without upload", "/compress-image-without-upload"],
-      ];
+  const relatedTools = ui.tools;
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -92,10 +149,11 @@ export function SeoLandingPage({
     step: guide.map((stepText, index) => ({
       "@type": "HowToStep",
       position: index + 1,
-      name: isChinese ? `步骤 ${index + 1}` : `Step ${index + 1}`,
+      name: `${ui.step} ${index + 1}`,
       text: stepText,
     })),
   };
+  void localePath;
 
   return (
     <div className="grain flex min-h-screen flex-col">

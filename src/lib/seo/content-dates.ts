@@ -27,7 +27,7 @@ export const newGuideDates = {
 
 export const guideLastModified: Record<string, string> = {
   ...Object.fromEntries(Object.entries(newGuideDates).map(([path, dates]) => [path, dates.modified])),
-  "/guides/resize-images-by-pixels-or-percentage": "2026-10-22",
+  "/guides/resize-images-by-pixels-or-percentage": "2026-12-02",
   "/guides/convert-jpg-png-webp": "2026-10-22",
   "/guides/stitch-images-horizontally-vertically": "2026-10-22",
   "/guides/compress-image-to-100kb-without-uploading": "2026-12-02",

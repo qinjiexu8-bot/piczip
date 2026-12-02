@@ -18,10 +18,11 @@ export default function Home() {
           "Compress JPG, PNG and WebP to a target size, adjust quality, and download your results individually or as a ZIP.",
         popularTitle: "Popular compression tasks",
         popularLinks: [
+          ["Compress image to 50KB", "/compress-image-to-50kb"],
           ["Compress image to 100KB", "/compress-image-to-100kb"],
+          ["Batch image compressor", "/batch-image-compressor"],
           ["Compress image to 200KB", "/compress-image-to-200kb"],
           ["Compress JPG", "/compress-jpg"],
-          ["Batch image compressor", "/batch-image-compressor"],
           ["Compress PNG", "/compress-png"],
           ["Compress WebP", "/compress-webp"],
         ],
