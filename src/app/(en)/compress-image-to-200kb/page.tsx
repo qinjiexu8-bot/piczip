@@ -1,33 +1,35 @@
 import { SeoLandingPage } from "@/components/site/SeoLandingPage";
-import { baseBullets, sharedFaqs } from "@/lib/seo/landing-pages";
+import { enLandingPages } from "@/lib/seo/landing-pages";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
-  title: "Compress Image to 200KB Online Free",
+  title: "Compress Image to 200KB Online Free (No Upload)",
   description:
-    "Compress an image to 200KB online for free without uploading. Use browser-side compression, exact target size, and batch ZIP downloads.",
+    "Compress JPG, PNG, or WebP images to under 200KB locally in your browser. Keep sharp detail for resumes, web galleries, and online forms.",
   path: "/compress-image-to-200kb",
 });
 
 export default function Page() {
+  const copy = enLandingPages["compress-image-to-200kb"];
   return (
     <SeoLandingPage
       title="Compress an image to 200KB without uploading"
-      description="Reduce JPG, PNG, or WebP files to a 200KB target in your browser. PicZip helps with forms, web uploads, and email-friendly images."
-      bullets={["200KB target preset for common upload limits.", ...baseBullets]}
+      description="Reduce JPG, PNG, or WebP files to a 200KB target locally in your browser. Ideal for resumes, e-commerce listings, online forms, and email attachments."
+      bullets={copy.bullets}
       compressorDefaults={{ targetKb: 200 }}
-      guideTitle="How to compress an image to 200KB"
-      guide={[
-        "Set Target size to 200 KB before starting compression.",
-        "Keep Auto output enabled for a practical balance between compatibility and size.",
-        "Download the result directly or export all compressed images as one ZIP.",
-      ]}
-      faqs={sharedFaqs}
+      guideTitle={copy.guideTitle}
+      guide={copy.guide}
+      tipsSection={copy.tipsSection}
+      faqs={copy.faqs}
       breadcrumbLabel="Compress to 200KB"
       relatedGuides={[
         {
           label: "Guide: prepare a 200KB image for an online form",
           href: "/guides/compress-image-to-200kb-for-online-forms",
+        },
+        {
+          label: "Guide: reduce image size for email attachments",
+          href: "/guides/reduce-image-size-for-email-attachments",
         },
       ]}
     />

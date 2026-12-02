@@ -39,7 +39,16 @@ export default function Page() {
       </p>
       <p>Batch presets store only the name you enter and tool settings in this browser, until you delete them or clear site data. They do not include images and do not sync to other browsers or devices.</p>
       <h2>Contact</h2>
-      <p>Questions about privacy can be sent through the public contact channel after it is added.</p>
+      <p>
+        Questions about privacy or local processing can be sent to{" "}
+        <a
+          className="font-medium text-teal-700 underline underline-offset-4"
+          href="mailto:support@piczip.app"
+        >
+          support@piczip.app
+        </a>
+        .
+      </p>
     </ContentPage>
   );
 }

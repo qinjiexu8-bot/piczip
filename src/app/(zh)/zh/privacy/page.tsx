@@ -23,6 +23,17 @@ export default function Page() {
       <h2>浏览器存储</h2>
       <p>处理结果保留在浏览器内存中。选择“继续处理”时，结果图片及文件名会暂存在当前浏览器，用于传递到下一个工具，接收后即清理。未接收的传递在 10 分钟后过期，并在工具下次访问该存储时清理。</p>
       <p>批量预设仅保存你填写的名称和工具参数，不包含图片，不会同步到其他浏览器或设备。预设会保留到你主动删除或清除网站数据。</p>
+      <h2>联系方式</h2>
+      <p>
+        如果你对隐私边界或本地处理有任何疑问，请发邮件至{" "}
+        <a
+          className="font-medium text-teal-700 underline underline-offset-4"
+          href="mailto:support@piczip.app"
+        >
+          support@piczip.app
+        </a>
+        。
+      </p>
     </ContentPage>
   );
 }

@@ -1,29 +1,38 @@
 import { SeoLandingPage } from "@/components/site/SeoLandingPage";
 import { createMetadata } from "@/lib/seo/metadata";
-import { zhBaseBullets, zhSharedFaqs } from "@/lib/seo/zh-landing-pages";
+import { zhLandingPages } from "@/lib/seo/zh-landing-pages";
 
 export const metadata = createMetadata({
-  title: "图片压缩到 200KB - 免费，不上传",
-  description: "免费将图片压缩到 200KB，无需注册，不上传服务器，支持批量 ZIP 下载。",
+  title: "图片压缩到 200KB - 免费不上传、清晰度高",
+  description:
+    "免费在浏览器中将 JPG、PNG、WebP 图片压缩到 200KB 以内，保留高清晰度，适合简历作品、网站素材和表单上传。",
   path: "/zh/compress-image-to-200kb",
 });
 
 export default function Page() {
+  const copy = zhLandingPages["compress-image-to-200kb"];
   return (
     <SeoLandingPage
       locale="zh"
-      title="不上传服务器，把图片压缩到 200KB"
-      description="在浏览器中把 JPG、PNG 或 WebP 压缩到 200KB 左右，适合表单上传、网站图片和邮件附件。"
-      bullets={["面向常见上传限制的 200KB 目标预设。", ...zhBaseBullets]}
+      title="在不上传图片的情况下把图片压缩到 200KB"
+      description="预设 200KB 目标大小，在浏览器本地平衡清晰度与体积，适合在线表单、电商商品图和邮件附件。"
+      bullets={copy.bullets}
       compressorDefaults={{ targetKb: 200 }}
-      guideTitle="如何把图片压缩到 200KB"
-      guide={[
-        "将目标大小设置为 200 KB。",
-        "保持 Auto 输出格式，或根据需要选择 JPG、PNG、WebP。",
-        "压缩完成后可以单张下载，也可以打包 ZIP 下载。",
-      ]}
-      faqs={zhSharedFaqs}
+      guideTitle={copy.guideTitle}
+      guide={copy.guide}
+      tipsSection={copy.tipsSection}
+      faqs={copy.faqs}
       breadcrumbLabel="图片压缩到 200KB"
+      relatedGuides={[
+        {
+          label: "实测指南：表单图片压缩到 200KB 的最佳参数",
+          href: "/zh/guides/compress-image-to-200kb-for-online-forms",
+        },
+        {
+          label: "实测指南：减小邮件附件图片体积",
+          href: "/zh/guides/reduce-image-size-for-email-attachments",
+        },
+      ]}
     />
   );
 }

@@ -1,33 +1,39 @@
 import { SeoLandingPage } from "@/components/site/SeoLandingPage";
-import { baseBullets, sharedFaqs } from "@/lib/seo/landing-pages";
+import { enLandingPages } from "@/lib/seo/landing-pages";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
-  title: "Batch Image Compressor - Free ZIP Download",
+  title: "Batch Image Compressor Online Free - Up to 50 Files & ZIP",
   description:
-    "Batch compress images online for free. Process multiple JPG, PNG, and WebP files in your browser and download one ZIP.",
+    "Batch compress up to 50 JPG, PNG, and WebP images locally in your browser. Apply one KB target across the queue and download a single ZIP—no upload, no sign-up.",
   path: "/batch-image-compressor",
 });
 
 export default function Page() {
+  const copy = enLandingPages["batch-image-compressor"];
   return (
     <SeoLandingPage
-      title="Batch compress images and download a ZIP"
-      description="Compress multiple images locally and export the results in one ZIP file. PicZip is useful for website assets, product photos, email attachments, and repeated upload tasks."
-      bullets={["Add up to 50 images and download one ZIP.", ...baseBullets]}
+      title="Batch compress up to 50 images and download one ZIP"
+      description="Compress an entire folder of JPG, PNG, or WebP files locally with one shared KB target and export everything in a single ZIP archive—no upload wait and no daily limits."
+      bullets={copy.bullets}
       compressorDefaults={{ targetKb: 200 }}
-      guideTitle="How to batch compress images"
-      guide={[
-        "Drop multiple JPG, PNG, or WebP images into the compressor.",
-        "Choose a target size, quality, and output format once for the whole batch.",
-        "Download individual results or export all compressed files in one ZIP.",
-      ]}
-      faqs={sharedFaqs}
+      guideTitle={copy.guideTitle}
+      guide={copy.guide}
+      tipsSection={copy.tipsSection}
+      faqs={copy.faqs}
       breadcrumbLabel="Batch Image Compressor"
       relatedGuides={[
         {
           label: "Guide: reduce image size for email attachments",
           href: "/guides/reduce-image-size-for-email-attachments",
+        },
+        {
+          label: "Guide: automate multi-step image batch workflows",
+          href: "/guides/automate-image-batch-workflow",
+        },
+        {
+          label: "Need resize + watermark + compress? Open Batch Workflow",
+          href: "/batch-workflow",
         },
       ]}
     />

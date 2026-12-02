@@ -1,28 +1,37 @@
 import { SeoLandingPage } from "@/components/site/SeoLandingPage";
 import { createMetadata } from "@/lib/seo/metadata";
-import { zhBaseBullets, zhSharedFaqs } from "@/lib/seo/zh-landing-pages";
+import { zhLandingPages } from "@/lib/seo/zh-landing-pages";
 
 export const metadata = createMetadata({
-  title: "图片压缩不上传服务器 - 免费使用",
-  description: "在浏览器中压缩图片，不上传服务器。适合证件照、表单图片、内部截图和隐私照片。",
+  title: "不上传服务器的图片压缩 - 100% 本地隐私保护",
+  description:
+    "真正不上传服务器的在线图片压缩工具。证件照、合同扫描件与内部截图全程在浏览器本地处理，可打开 F12 验证零上传。",
   path: "/zh/compress-image-without-upload",
 });
 
 export default function Page() {
+  const copy = zhLandingPages["compress-image-without-upload"];
   return (
     <SeoLandingPage
       locale="zh"
-      title="压缩图片，不上传服务器"
-      description="PicZip 面向隐私图片压缩场景。你选择的图片在当前浏览器中解码和压缩，不需要发送到远程服务器。"
-      bullets={["适合证件照、表单图片、内部截图和隐私照片。", ...zhBaseBullets]}
-      guideTitle="本地压缩如何工作"
-      guide={[
-        "你只授权浏览器读取自己选择的图片文件。",
-        "PicZip 在浏览器 worker 中完成压缩，尽量保持页面响应流畅。",
-        "压缩结果由你下载，站点不保存图片内容或处理历史。",
+      title="不上传服务器的图片压缩工具"
+      description="PicZip 专为注重隐私的图片处理场景设计：图片在你的浏览器本地解码并压缩，绝不发送到任何远程服务器。"
+      bullets={copy.bullets}
+      guideTitle={copy.guideTitle}
+      guide={copy.guide}
+      tipsSection={copy.tipsSection}
+      faqs={copy.faqs}
+      breadcrumbLabel="不上传图片压缩"
+      relatedGuides={[
+        {
+          label: "实测指南：不上传服务器把图片压到 100KB",
+          href: "/zh/guides/compress-image-to-100kb-without-uploading",
+        },
+        {
+          label: "实测指南：本地给图片敏感信息打码",
+          href: "/zh/guides/pixelate-and-redact-images",
+        },
       ]}
-      faqs={zhSharedFaqs}
-      breadcrumbLabel="图片压缩不上传"
     />
   );
 }

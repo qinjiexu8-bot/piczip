@@ -1,24 +1,26 @@
 import { SeoLandingPage } from "@/components/site/SeoLandingPage";
-import { baseBullets, defaultGuide, sharedFaqs } from "@/lib/seo/landing-pages";
+import { enLandingPages } from "@/lib/seo/landing-pages";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
-  title: "Compress PNG Online Free - No Upload",
+  title: "Compress PNG Online Free - Keep Transparency, No Upload",
   description:
-    "Compress PNG images online for free without uploading. Reduce screenshots and transparent graphics in your browser with batch ZIP download.",
+    "Compress PNG screenshots, logos, and transparent graphics locally in your browser without uploading. Preserve alpha transparency and export as ZIP.",
   path: "/compress-png",
 });
 
 export default function Page() {
+  const copy = enLandingPages["compress-png"];
   return (
     <SeoLandingPage
-      title="Compress PNG images while keeping files local"
-      description="Reduce PNG file size for screenshots, transparent graphics, UI assets, and website images. Compression runs in your browser, so selected files stay on your device."
-      bullets={["PNG compression for screenshots and transparent images.", ...baseBullets]}
+      title="Compress PNG images while keeping transparency local"
+      description="Shrink PNG file size for screenshots, transparent logos, email signatures, and UI assets directly in your browser so private files stay on your device."
+      bullets={copy.bullets}
       compressorDefaults={{ format: "png" }}
-      guideTitle="How to compress a PNG"
-      guide={defaultGuide}
-      faqs={sharedFaqs}
+      guideTitle={copy.guideTitle}
+      guide={copy.guide}
+      tipsSection={copy.tipsSection}
+      faqs={copy.faqs}
       breadcrumbLabel="Compress PNG"
       relatedGuides={[
         {
@@ -32,10 +34,6 @@ export default function Page() {
         {
           label: "Guide: compress screenshots without blurry text",
           href: "/guides/compress-screenshot-without-blurry-text",
-        },
-        {
-          label: "Guide: compare JPG, PNG, and WebP file size",
-          href: "/guides/jpg-vs-png-vs-webp-file-size",
         },
         {
           label: "Guide: why a compressed image can still be too large",

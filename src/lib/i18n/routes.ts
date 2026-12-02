@@ -20,6 +20,7 @@ export const localizedEnglishRoutes = [
   "/compress-jpg",
   "/compress-png",
   "/compress-webp",
+  "/compress-image-to-50kb",
   "/compress-image-to-100kb",
   "/compress-image-to-200kb",
   "/compress-image-without-upload",

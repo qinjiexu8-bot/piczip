@@ -1,28 +1,35 @@
 import { SeoLandingPage } from "@/components/site/SeoLandingPage";
-import { baseBullets, defaultGuide, sharedFaqs } from "@/lib/seo/landing-pages";
+import { enLandingPages } from "@/lib/seo/landing-pages";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
-  title: "Compress WebP Online Free - No Upload",
+  title: "Compress WebP Online Free - Fast Local WebP Optimizer",
   description:
-    "Compress WebP images online for free without uploading. Batch process WebP files in your browser and target exact file sizes.",
+    "Compress WebP images locally in your browser without uploading. Preserve transparency, set exact KB targets, and speed up website LCP.",
   path: "/compress-webp",
 });
 
 export default function Page() {
+  const copy = enLandingPages["compress-webp"];
   return (
     <SeoLandingPage
       title="Compress WebP images for faster web pages"
-      description="Reduce WebP file size locally for modern websites, product images, blog graphics, and repeat image optimization work."
-      bullets={["WebP compression for modern website images.", ...baseBullets]}
-      guideTitle="How to compress WebP"
-      guide={defaultGuide}
-      faqs={sharedFaqs}
+      description="Optimize WebP files locally for websites, product galleries, and blogs. Keep transparency while cutting file weight for faster mobile loading."
+      bullets={copy.bullets}
+      compressorDefaults={{ format: "webp" }}
+      guideTitle={copy.guideTitle}
+      guide={copy.guide}
+      tipsSection={copy.tipsSection}
+      faqs={copy.faqs}
       breadcrumbLabel="Compress WebP"
       relatedGuides={[
         {
           label: "Guide: compare JPG, PNG, and WebP file size",
           href: "/guides/jpg-vs-png-vs-webp-file-size",
+        },
+        {
+          label: "Guide: convert JPG, PNG, and WebP",
+          href: "/guides/convert-jpg-png-webp",
         },
       ]}
     />

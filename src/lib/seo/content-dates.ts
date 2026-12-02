@@ -30,7 +30,7 @@ export const guideLastModified: Record<string, string> = {
   "/guides/resize-images-by-pixels-or-percentage": "2026-10-22",
   "/guides/convert-jpg-png-webp": "2026-10-22",
   "/guides/stitch-images-horizontally-vertically": "2026-10-22",
-  "/guides/compress-image-to-100kb-without-uploading": "2026-07-29",
+  "/guides/compress-image-to-100kb-without-uploading": "2026-12-02",
   "/guides/compress-image-to-200kb-for-online-forms": "2026-07-30",
   "/guides/reduce-image-size-for-email-attachments": "2026-07-30",
   "/guides/jpg-vs-png-vs-webp-file-size": "2026-07-30",
@@ -38,7 +38,7 @@ export const guideLastModified: Record<string, string> = {
   "/guides/reduce-image-size-without-changing-dimensions": "2026-07-31",
   "/guides/why-compressed-image-is-still-too-large": "2026-07-31",
   "/guides/compress-png-without-losing-transparency": "2026-08-01",
-  "/guides/reduce-png-size-for-email-signature": "2026-08-01",
+  "/guides/reduce-png-size-for-email-signature": "2026-12-02",
 };
 
 /**
@@ -52,11 +52,20 @@ export const latestGuideDate = Object.values(guideLastModified).reduce(
 );
 
 // Tool pages and their processing handoffs changed in e042e9d on 2026-10-29.
-const toolLastModified = Object.fromEntries([
-  "/", "/resize-image", "/convert-image", "/crop-image", "/stitch-images",
-  "/watermark-image", "/pad-image", "/mosaic-image", "/heic-to-jpg",
-  "/batch-workflow", "/images-to-pdf", "/tools",
-].map(path => [path, "2026-10-29"]));
+// Compression landing pages deduplicated and 50KB preset added on 2026-12-02.
+const toolLastModified: Record<string, string> = {
+  ...Object.fromEntries([
+    "/", "/resize-image", "/convert-image", "/crop-image", "/stitch-images",
+    "/watermark-image", "/pad-image", "/mosaic-image", "/heic-to-jpg",
+    "/batch-workflow", "/images-to-pdf", "/tools",
+  ].map(path => [path, "2026-10-29"])),
+  ...Object.fromEntries([
+    "/compress-jpg", "/compress-png", "/compress-webp",
+    "/compress-image-to-50kb", "/compress-image-to-100kb", "/compress-image-to-200kb",
+    "/compress-image-without-upload", "/local-image-compressor", "/batch-image-compressor",
+    "/privacy",
+  ].map(path => [path, "2026-12-02"])),
+};
 
 /** Returns the `<lastmod>` for a route, or `undefined` when no real date exists. */
 export function lastModifiedFor(route: string): Date | undefined {

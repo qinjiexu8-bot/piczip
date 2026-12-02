@@ -1,29 +1,42 @@
 import { SeoLandingPage } from "@/components/site/SeoLandingPage";
 import { createMetadata } from "@/lib/seo/metadata";
-import { zhBaseBullets, zhSharedFaqs } from "@/lib/seo/zh-landing-pages";
+import { zhLandingPages } from "@/lib/seo/zh-landing-pages";
 
 export const metadata = createMetadata({
-  title: "批量图片压缩 - 免费 ZIP 下载",
-  description: "免费批量压缩图片并下载 ZIP。支持 JPG、PNG、WebP，浏览器本地处理，不上传服务器。",
+  title: "批量图片压缩 - 一次 50 张，免费一键打包 ZIP",
+  description:
+    "免费在浏览器本地批量压缩最多 50 张 JPG、PNG、WebP 图片，统一设定目标 KB 大小并一键导出 ZIP，不上传服务器。",
   path: "/zh/batch-image-compressor",
 });
 
 export default function Page() {
+  const copy = zhLandingPages["batch-image-compressor"];
   return (
     <SeoLandingPage
       locale="zh"
-      title="批量压缩图片，并下载一个 ZIP"
-      description="一次选择多张图片，在浏览器本地批量压缩，并将结果打包成 ZIP 下载。适合网站素材、产品图、邮件附件和重复上传任务。"
-      bullets={["一次最多处理 50 张图片并下载一个 ZIP。", ...zhBaseBullets]}
+      title="一次批量压缩最多 50 张图片，一键打包 ZIP"
+      description="批量拖入 JPG、PNG 或 WebP 图片，统一设定目标体积并在本地完成压缩，一键导出完整 ZIP 压缩包。"
+      bullets={copy.bullets}
       compressorDefaults={{ targetKb: 200 }}
-      guideTitle="如何批量压缩图片"
-      guide={[
-        "把多张 JPG、PNG 或 WebP 图片拖入压缩器。",
-        "统一设置目标大小、质量和输出格式。",
-        "压缩完成后单张下载，或一次性下载 ZIP 文件。",
-      ]}
-      faqs={zhSharedFaqs}
+      guideTitle={copy.guideTitle}
+      guide={copy.guide}
+      tipsSection={copy.tipsSection}
+      faqs={copy.faqs}
       breadcrumbLabel="批量图片压缩"
+      relatedGuides={[
+        {
+          label: "实测指南：批量缩小邮件附件图片体积",
+          href: "/zh/guides/reduce-image-size-for-email-attachments",
+        },
+        {
+          label: "实测指南：批量自动化图片工作流",
+          href: "/zh/guides/automate-image-batch-workflow",
+        },
+        {
+          label: "需要缩放 + 水印 + 压缩一条龙？打开批量工作流",
+          href: "/zh/batch-workflow",
+        },
+      ]}
     />
   );
 }

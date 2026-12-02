@@ -7,9 +7,9 @@ import { createMetadata } from "@/lib/seo/metadata";
 const path = "/guides/reduce-png-size-for-email-signature";
 
 export const metadata = createMetadata({
-  title: "How to Reduce PNG Size for an Email Signature",
+  title: "Reduce PNG Size for Email Signature (Keep Transparency, Free)",
   description:
-    "Reduce a PNG email signature by matching its display width, preserving transparency, and comparing PNG with WebP. Includes exact PicZip test results.",
+    "Shrink a transparent PNG email signature from 1.6MB to 130KB (or 17KB WebP) without losing transparency. Tested widths for Gmail, Outlook, and Apple Mail.",
   path,
   hasChineseVersion: false,
   type: "article",
@@ -23,6 +23,7 @@ export default function Page() {
       path={path}
       publishedAt="2026-08-01"
       verifiedAt="2026-08-01"
+      modifiedAt="2026-12-02"
       readingTime="6 min read"
       breadcrumbLabel="Reduce PNG size for an email signature"
       image="/guides/reduce-png-size-for-email-signature/png-320-result.png"
@@ -57,6 +58,34 @@ export default function Page() {
         Your logo may need 200, 300, or 600 pixels depending on layout and screen-density strategy.
         Send test messages before standardizing the value across a team.
       </p>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr className="border-b border-black/15 bg-slate-50">
+              <th className="px-4 py-3 font-black text-foreground">Email client</th>
+              <th className="px-4 py-3 font-black text-foreground">Typical logo width</th>
+              <th className="px-4 py-3 font-black text-foreground">Recommended format</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr className="border-b border-black/10">
+              <td className="px-4 py-3 font-medium text-foreground">Gmail (Web &amp; Mobile)</td>
+              <td className="px-4 py-3">200px – 350px (max 10KB–40KB ideal)</td>
+              <td className="px-4 py-3">PNG (safest) or WebP</td>
+            </tr>
+            <tr className="border-b border-black/10">
+              <td className="px-4 py-3 font-medium text-foreground">Microsoft Outlook (Desktop)</td>
+              <td className="px-4 py-3">200px – 300px (match exact display px)</td>
+              <td className="px-4 py-3">PNG (Outlook ignores some WebP)</td>
+            </tr>
+            <tr className="border-b border-black/10">
+              <td className="px-4 py-3 font-medium text-foreground">Apple Mail (macOS &amp; iOS)</td>
+              <td className="px-4 py-3">240px – 400px (Retina-friendly)</td>
+              <td className="px-4 py-3">PNG or WebP</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2 className="pt-3 text-3xl font-black text-foreground">Step 1: Resize a copy in PicZip</h2>
       <p>

@@ -1,24 +1,37 @@
 import { SeoLandingPage } from "@/components/site/SeoLandingPage";
 import { createMetadata } from "@/lib/seo/metadata";
-import { zhBaseBullets, zhDefaultGuide, zhSharedFaqs } from "@/lib/seo/zh-landing-pages";
+import { zhLandingPages } from "@/lib/seo/zh-landing-pages";
 
 export const metadata = createMetadata({
-  title: "本地图片压缩工具 - 免费，不上传",
-  description: "浏览器本地图片压缩工具，支持 JPG、PNG、WebP。免费使用，无需注册，不上传服务器。",
+  title: "本地图片压缩器 - 免安装、断网可用",
+  description:
+    "打开浏览器即可使用的本地图片压缩器，无需安装软件，页面加载后断网也能用。支持指定 KB 与批量 ZIP 导出。",
   path: "/zh/local-image-compressor",
 });
 
 export default function Page() {
+  const copy = zhLandingPages["local-image-compressor"];
   return (
     <SeoLandingPage
       locale="zh"
-      title="本地图片压缩工具，适合隐私文件"
-      description="在当前设备中本地压缩图片。适合证件照、表单上传、批量下载和严格大小限制。"
-      bullets={["直接在浏览器运行，无需把文件上传到第三方服务器。", ...zhBaseBullets]}
-      guideTitle="如何使用本地压缩"
-      guide={zhDefaultGuide}
-      faqs={zhSharedFaqs}
-      breadcrumbLabel="本地图片压缩"
+      title="面向隐私文件的浏览器本地图片压缩器"
+      description="利用本机算力在浏览器中直接压缩图片，免安装客户端、无需等待上传，页面加载完成后断网也能继续使用。"
+      bullets={copy.bullets}
+      guideTitle={copy.guideTitle}
+      guide={copy.guide}
+      tipsSection={copy.tipsSection}
+      faqs={copy.faqs}
+      breadcrumbLabel="本地图片压缩器"
+      relatedGuides={[
+        {
+          label: "实测指南：不改分辨率也能减小图片体积",
+          href: "/zh/guides/reduce-image-size-without-changing-dimensions",
+        },
+        {
+          label: "实测指南：本地批量自动化处理工作流",
+          href: "/zh/guides/automate-image-batch-workflow",
+        },
+      ]}
     />
   );
 }

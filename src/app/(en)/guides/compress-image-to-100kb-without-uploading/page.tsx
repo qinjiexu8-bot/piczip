@@ -7,9 +7,9 @@ import { createMetadata } from "@/lib/seo/metadata";
 const path = "/guides/compress-image-to-100kb-without-uploading";
 
 export const metadata = createMetadata({
-  title: "How to Compress an Image to 100KB Without Uploading",
+  title: "Compress Image to 100KB Without Uploading (Free Local Guide)",
   description:
-    "Compress an image to under 100KB without uploading it. Follow a tested PicZip workflow with real settings, screenshots, file sizes, and limits.",
+    "Reduce a 2.9MB image to under 100KB locally in your browser without uploading. Exact PicZip settings, screenshots, and portal tips for forms & IDs.",
   path,
   type: "article",
 });
@@ -22,6 +22,7 @@ export default function Page() {
       path={path}
       publishedAt="2026-07-29"
       verifiedAt="2026-07-29"
+      modifiedAt="2026-12-02"
       readingTime="7 min read"
       breadcrumbLabel="Compress to 100KB without uploading"
       image="/guides/compress-image-to-100kb-without-uploading/piczip-100kb-result.jpg"
@@ -243,7 +244,11 @@ export default function Page() {
         <Link className="font-black text-teal-700 underline-offset-4 hover:underline" href="/compress-image-to-100kb">
           PicZip 100KB compressor
         </Link>{" "}
-        and test your own image locally.
+        (or the{" "}
+        <Link className="font-black text-teal-700 underline-offset-4 hover:underline" href="/compress-image-to-50kb">
+          50KB passport &amp; exam compressor
+        </Link>{" "}
+        for stricter portals) and test your own image locally.
       </p>
     </GuideArticlePage>
   );

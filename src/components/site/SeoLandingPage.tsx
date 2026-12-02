@@ -17,6 +17,13 @@ type SeoLandingPageProps = {
     targetKb?: number;
     format?: "auto" | "jpeg" | "png" | "webp";
   };
+  tipsSection?: {
+    title: string;
+    items: Array<{
+      heading: string;
+      body: string;
+    }>;
+  };
   faqs: Array<{
     question: string;
     answer: string;
@@ -30,8 +37,10 @@ type SeoLandingPageProps = {
 export function SeoLandingPage({
   title,
   description,
+  bullets,
   guideTitle,
   guide,
+  tipsSection,
   faqs,
   locale = "en",
   breadcrumbLabel,
@@ -48,14 +57,18 @@ export function SeoLandingPage({
         ["压缩 JPG", "/zh/compress-jpg"],
         ["压缩 PNG", "/zh/compress-png"],
         ["压缩 WebP", "/zh/compress-webp"],
+        ["图片压缩到 50KB", "/zh/compress-image-to-50kb"],
         ["图片压缩到 100KB", "/zh/compress-image-to-100kb"],
+        ["批量图片压缩", "/zh/batch-image-compressor"],
         ["不上传图片压缩", "/zh/compress-image-without-upload"],
       ]
     : [
         ["Compress JPG", "/compress-jpg"],
         ["Compress PNG", "/compress-png"],
         ["Compress WebP", "/compress-webp"],
+        ["Compress image to 50KB", "/compress-image-to-50kb"],
         ["Compress image to 100KB", "/compress-image-to-100kb"],
+        ["Batch image compressor", "/batch-image-compressor"],
         ["Compress without upload", "/compress-image-without-upload"],
       ];
   const faqSchema = {
@@ -98,6 +111,33 @@ export function SeoLandingPage({
             initialFormat={compressorDefaults?.format}
           />
         </section>
+
+        {bullets.length > 0 ? (
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {bullets.map((bullet) => (
+              <li
+                key={bullet}
+                className="rounded-xl border border-[var(--line)] bg-white px-4 py-3 text-sm leading-6 text-slate-700"
+              >
+                {bullet}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        {tipsSection ? (
+          <section className="mt-8 rounded-xl border border-[var(--line)] bg-white p-6">
+            <h2 className="text-xl font-semibold">{tipsSection.title}</h2>
+            <div className="mt-5 grid gap-5 md:grid-cols-3">
+              {tipsSection.items.map((item) => (
+                <div key={item.heading} className="rounded-lg border border-slate-200 bg-slate-50/70 p-4">
+                  <h3 className="text-base font-semibold text-foreground">{item.heading}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{item.body}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <section className="mt-8 grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
           <article className="rounded-xl border border-[var(--line)] bg-white p-6">
