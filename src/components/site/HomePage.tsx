@@ -1,4 +1,3 @@
-import { PizynAdLayout } from "@/components/site/PizynAdLayout";
 import { languageTags, type Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/routes";
 import { CompressionComparison } from "@/components/site/CompressionComparison";
@@ -42,7 +41,7 @@ export function HomePage({ copy }: { copy: HomePageCopy }) {
   return (
     <div className="grain flex min-h-screen flex-col overflow-x-clip">
       <Header />
-      <PizynAdLayout locale={copy.locale}><main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-7 sm:px-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-7 sm:px-8">
         <ToolIntro
           title={copy.title}
           description={copy.description}
@@ -73,7 +72,7 @@ export function HomePage({ copy }: { copy: HomePageCopy }) {
             </Link>
           </div>
         </section>
-      </main></PizynAdLayout>
+      </main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <SiteFooter locale={copy.locale} />
     </div>
