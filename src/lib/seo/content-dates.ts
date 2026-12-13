@@ -39,6 +39,8 @@ export const guideLastModified: Record<string, string> = {
   "/guides/why-compressed-image-is-still-too-large": "2026-07-31",
   "/guides/compress-png-without-losing-transparency": "2026-08-01",
   "/guides/reduce-png-size-for-email-signature": "2026-12-02",
+  "/guides/compress-passport-photo-to-50kb": "2026-12-13",
+  "/guides/compress-images-for-shopify-and-ecommerce": "2026-12-13",
 };
 
 /**

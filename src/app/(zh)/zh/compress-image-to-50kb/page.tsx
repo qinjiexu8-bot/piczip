@@ -25,6 +25,10 @@ export default function Page() {
       breadcrumbLabel="图片压缩到 50KB"
       relatedGuides={[
         {
+          label: "实测指南：证件照/报名照压缩到 50KB 以内",
+          href: "/zh/guides/compress-passport-photo-to-50kb",
+        },
+        {
           label: "实测指南：不上传服务器把图片压到 100KB",
           href: "/zh/guides/compress-image-to-100kb-without-uploading",
         },

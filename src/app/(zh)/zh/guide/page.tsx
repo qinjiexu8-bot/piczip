@@ -1,58 +1,112 @@
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import compressionGuides from "@/lib/guides/translations/zh.json";
 import { ToolGuideLinks } from "@/components/guides/ToolGuideLinks";
-import Link from "next/link";
 import { ContentPage } from "@/components/site/ContentPage";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
-  title: "图片处理指南 - 压缩、尺寸调整、格式转换与拼接",
-  description: "从图片压缩到尺寸调整、格式转换和多图拼接，查看操作步骤、参数示例与常见问题。",
+  title: "图片处理指南 - 压缩、证件照 50KB、电商批量优化与格式转换",
+  description:
+    "从证件照压缩到 50KB、电商商品图批量瘦身，到尺寸调整、透明 PNG 优化、格式转换与自动化工作流，查看完整实测步骤与常见问题。",
   path: "/zh/guide",
 });
+
+const featuredGuides = [
+  {
+    tag: "最新 · 证件照 / 报名",
+    title: "如何把证件照/报名照压缩到 50KB 以内（不上传服务器）",
+    description:
+      "面向考公、教资、签证与各类在线报名表的隐私安全压缩流程，避开模糊和 1000 进制卡线报错。",
+    href: "/zh/guides/compress-passport-photo-to-50kb",
+  },
+  {
+    tag: "最新 · 电商 / 独立站",
+    title: "电商与独立站商品图怎么批量压缩（尺寸、格式与体积指南）",
+    description:
+      "Shopify、亚马逊、Etsy 与 WooCommerce 推荐宽度、WebP/JPG 格式选择与 50 张批量 ZIP 方案。",
+    href: "/zh/guides/compress-images-for-shopify-and-ecommerce",
+  },
+];
 
 export default function Page() {
   return (
     <ContentPage
-      title="图片处理指南"
-      description="从尺寸、格式、排版到文件体积，按你的任务选择指南。每篇都有具体步骤与实际示例。"
+      title="图片处理与压缩指南"
+      description="从证件照严格 KB 限制、电商批量优化到透明背景保留与格式转换，每篇指南均基于浏览器本地实测编写。"
       locale="zh"
       breadcrumbLabel="指南"
     >
-      <ToolGuideLinks locale="zh" />
-      <h2 className="text-xl font-semibold text-foreground">压缩场景与问题排查</h2>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {Object.entries(compressionGuides).map(([slug, guide]) => <Link key={slug} data-guide-card href={`/zh/guides/${slug}`} className="rounded-xl border border-black/10 bg-white p-5 hover:border-teal-700/40">
-          <h3 className="font-semibold text-foreground">{guide.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{guide.description}</p>
-        </Link>)}
+      <section aria-labelledby="zh-featured-guides">
+        <h2 id="zh-featured-guides" className="text-xl font-semibold text-[#153c34]">
+          最新专题指南
+        </h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {featuredGuides.map((guide) => (
+            <Link
+              key={guide.href}
+              href={guide.href}
+              className="group flex flex-col justify-between rounded-2xl border border-[#cde0d3] bg-[#f4faf6] p-5 transition hover:border-[#087f6b] hover:shadow-[0_8px_24px_rgba(8,127,107,0.08)]"
+            >
+              <div>
+                <span className="inline-block rounded-full bg-[#dff3e8] px-2.5 py-0.5 text-xs font-semibold text-[#0a6b58]">
+                  {guide.tag}
+                </span>
+                <h3 className="mt-3 text-base font-semibold leading-snug text-[#133a32] group-hover:text-[#087f6b]">
+                  {guide.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-[#546861]">{guide.description}</p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#087f6b]">
+                阅读指南 <ArrowUpRight size={14} aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="pt-2" aria-labelledby="zh-compression-guides">
+        <h2 id="zh-compression-guides" className="text-xl font-semibold text-[#153c34]">
+          压缩场景与问题排查
+        </h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {Object.entries(compressionGuides).map(([slug, guide]) => (
+            <Link
+              key={slug}
+              data-guide-card
+              href={`/zh/guides/${slug}`}
+              className="group rounded-xl border border-[#dae5dc] bg-white p-5 transition hover:border-[#8cc2ab] hover:shadow-[0_6px_20px_rgba(23,60,54,0.06)]"
+            >
+              <h3 className="text-base font-semibold leading-snug text-[#153c34] group-hover:text-[#087f6b]">
+                {guide.title}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-[#586c63]">{guide.description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <div className="pt-2">
+        <ToolGuideLinks locale="zh" />
       </div>
-      <h2 className="text-xl font-semibold text-foreground">图片压缩：先选择合适格式</h2>
-      <p>
-        照片通常适合 JPG，截图和透明图适合 PNG，网站图片可以优先考虑 WebP。如果目标是尽量减小体积，
-        照片可以优先尝试 JPG 或 WebP，需要透明背景时再保留 PNG。
-      </p>
-      <h2>谨慎使用指定大小</h2>
-      <p>
-        100KB 这类严格限制很实用，但大图可能需要降低质量或缩小尺寸才能达到目标。第一次处理这类要求，
-        可以参考我们用真实图片完成的
-        <Link
-          className="font-black text-teal-700"
-          href="/zh/guides/compress-image-to-100kb-without-uploading"
-        >
-          图片压缩到 100KB 实测指南
-        </Link>
-        。
-      </p>
-      <h2>优先缩小尺寸，再大幅降低质量</h2>
-      <p>
-        如果图片压缩后仍然太大，可以先降低最大宽度，再继续降低质量。很多时候，适当缩小尺寸比把质量拉得很低更清晰。
-      </p>
-      <h2>隐私图片优先本地处理</h2>
-      <p>证件照、申请材料、内部截图、合同图片等隐私文件，适合用<Link href="/zh/local-image-compressor" className="font-medium text-teal-700 underline">浏览器本地图片压缩</Link>，减少上传风险。</p>
-      <h2>重复任务用批量 ZIP</h2>
-      <p>产品图、博客配图和网站素材可以统一设置目标大小，压缩完成后打包 ZIP 下载，效率更高。</p>
-      <p>
-        准备开始？<Link className="font-black text-teal-700" href="/zh">打开压缩工具</Link>。
-      </p>
+
+      <section className="rounded-2xl border border-[#dae5dc] bg-[#f4faf6] p-6">
+        <h2 className="text-lg font-semibold text-[#133a32]">准备在本地实操一遍？</h2>
+        <p className="mt-2 text-sm leading-7 text-[#546861]">
+          所有指南涉及的功能均在浏览器本地运行，无需注册账号，不上传任何原图。
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link href="/zh" className="primary-button">
+            打开免费图片压缩器
+          </Link>
+          <Link href="/zh/compress-image-to-50kb" className="secondary-button">
+            50KB 证件照预设
+          </Link>
+          <Link href="/zh/batch-image-compressor" className="secondary-button">
+            批量 ZIP 压缩
+          </Link>
+        </div>
+      </section>
     </ContentPage>
   );
 }

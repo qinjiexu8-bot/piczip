@@ -25,6 +25,10 @@ export default function Page() {
       breadcrumbLabel="批量图片压缩"
       relatedGuides={[
         {
+          label: "实测指南：电商与独立站商品图批量压缩",
+          href: "/zh/guides/compress-images-for-shopify-and-ecommerce",
+        },
+        {
           label: "实测指南：批量缩小邮件附件图片体积",
           href: "/zh/guides/reduce-image-size-for-email-attachments",
         },

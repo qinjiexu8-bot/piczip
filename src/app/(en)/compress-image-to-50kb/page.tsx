@@ -24,6 +24,10 @@ export default function Page() {
       breadcrumbLabel="Compress to 50KB"
       relatedGuides={[
         {
+          label: "Guide: compress a passport or ID photo to 50KB",
+          href: "/guides/compress-passport-photo-to-50kb",
+        },
+        {
           label: "Guide: compress an image to 100KB without uploading",
           href: "/guides/compress-image-to-100kb-without-uploading",
         },

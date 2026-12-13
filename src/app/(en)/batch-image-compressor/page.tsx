@@ -24,6 +24,10 @@ export default function Page() {
       breadcrumbLabel="Batch Image Compressor"
       relatedGuides={[
         {
+          label: "Guide: batch compress product photos for Shopify & e-commerce",
+          href: "/guides/compress-images-for-shopify-and-ecommerce",
+        },
+        {
           label: "Guide: reduce image size for email attachments",
           href: "/guides/reduce-image-size-for-email-attachments",
         },

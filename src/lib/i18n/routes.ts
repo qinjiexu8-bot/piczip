@@ -47,6 +47,8 @@ export const localizedEnglishRoutes = [
   "/guides/why-compressed-image-is-still-too-large",
   "/guides/compress-png-without-losing-transparency",
   "/guides/reduce-png-size-for-email-signature",
+  "/guides/compress-passport-photo-to-50kb",
+  "/guides/compress-images-for-shopify-and-ecommerce",
 ] as const;
 
 export const englishOnlyRoutes = [] as const;
