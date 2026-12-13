@@ -20,9 +20,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             const translated = hasLocalePage(href, locale);
             return <Link key={href} href={translated ? localePath(href, locale) : href} hrefLang={translated ? locale : "en"} prefetch={false}>{label}{translated ? "" : ` (${t.english})`}</Link>;
           })}
-          <a href="mailto:support@piczip.app">
-            {locale === "es" ? "Contacto" : locale === "pt-br" ? "Contato" : locale === "ja" ? "お問い合わせ" : "Contact"}
-          </a>
+          <Link href="/contact" hrefLang="en" prefetch={false}>
+            {locale === "es" ? "Contacto" : locale === "pt-br" ? "Contato" : locale === "ja" ? "お問い合わせ" : "Contact"} ({t.english})
+          </Link>
         </nav>
       </footer>}
     <nav aria-label={directoryCopy[locale].all} className="directory-footer-link"><Link href={localePath("/tools", locale)} prefetch={false}>{directoryCopy[locale].browse} <span aria-hidden="true">↗</span></Link></nav>

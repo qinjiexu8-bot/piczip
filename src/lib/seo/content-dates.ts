@@ -63,8 +63,10 @@ const toolLastModified: Record<string, string> = {
     "/compress-jpg", "/compress-png", "/compress-webp",
     "/compress-image-to-50kb", "/compress-image-to-100kb", "/compress-image-to-200kb",
     "/compress-image-without-upload", "/local-image-compressor", "/batch-image-compressor",
-    "/privacy",
   ].map(path => [path, "2026-12-02"])),
+  ...Object.fromEntries([
+    "/privacy", "/terms", "/contact",
+  ].map(path => [path, "2026-12-13"])),
 };
 
 /** Returns the `<lastmod>` for a route, or `undefined` when no real date exists. */

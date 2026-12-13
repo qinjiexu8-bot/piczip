@@ -11,6 +11,7 @@ export function Footer() {
     [isChinese ? "指南" : "Guide", localizedHref(pathname, "/guide")],
     ["FAQ", localizedHref(pathname, "/faq")],
     [isChinese ? "关于" : "About", localizedHref(pathname, "/about")],
+    [isChinese ? "联系我们" : "Contact", localizedHref(pathname, "/contact")],
     [isChinese ? "隐私" : "Privacy", localizedHref(pathname, "/privacy")],
     [isChinese ? "条款" : "Terms", localizedHref(pathname, "/terms")],
   ];
@@ -32,9 +33,6 @@ export function Footer() {
             {label}
           </Link>
         ))}
-        <a href="mailto:support@piczip.app" className="hover:text-foreground">
-          {isChinese ? "联系我们" : "Contact"}
-        </a>
       </nav>
     </footer>
   );

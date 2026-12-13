@@ -36,6 +36,7 @@ export const localizedEnglishRoutes = [
   "/privacy",
   "/terms",
   "/about",
+  "/contact",
   "/guides/compress-image-to-100kb-without-uploading",
 
   "/guides/compress-image-to-200kb-for-online-forms",
