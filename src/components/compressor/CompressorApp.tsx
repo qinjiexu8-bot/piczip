@@ -275,9 +275,6 @@ export function CompressorApp({
         void addFiles(incoming);
       }} />
       <div className="compressor-card">
-        <div className="compressor-heading">
-          <h2>{t.title}</h2>
-        </div>
         <div className="compressor-workspace">
           <label
             onDragOver={event => { event.preventDefault(); setIsDragging(true); }}
@@ -291,44 +288,46 @@ export function CompressorApp({
               <span className="file-art" aria-hidden="true"><ImageIcon strokeWidth={1.1} /><ImageIcon strokeWidth={1.1} /></span>
               <span className="drop-title">{t.dropTitle}</span>
               <span className="drop-description">{t.fileTypes}</span>
-              <span className="choose-button"><Plus size={16} />{t.choose}</span>
-              <span className="drop-badges" aria-hidden="true">
-                <span>JPG</span><span>PNG</span><span>WebP</span>
-              </span>
+              <span className="choose-button"><Plus size={15} />{t.choose}</span>
               <span className="drop-footnote">{t.fileLimits}</span>
             </span>
           </label>
 
           <div className="settings-panel">
-            <h3 className="settings-title">{t.settings}</h3>
-            <BatchPresets tool="compress" locale={locale} settings={presetSettings} disabled={isProcessing || receiving} onApply={value => {
-              const preset = value as CompressionPreset;
-              setRename(preset.rename ?? { ...defaultRename }); setFormat(preset.format); setQuality(preset.quality); setTargetKb(preset.targetKb); setMaxWidth(preset.maxWidth);
-            }} />
-            <div className="setting-line">
-              <label htmlFor="compression-target">{t.targetSize}</label>
-              <div>
+            <h2 className="settings-title">{t.settings}</h2>
+
+            <div className="setting-grid-2">
+              <div className="setting-cell">
+                <label htmlFor="compression-target">{t.targetSize}</label>
                 <div className="number-with-unit"><input id="compression-target" min={0} type="number" value={targetKb} disabled={isProcessing}
                   onChange={event => setTargetKb(Math.max(0, Number(event.target.value)))} aria-describedby="target-hint" /><span aria-hidden="true">KB</span></div>
-                <span className="field-hint" id="target-hint">{t.targetHint}</span>
                 <div className="target-presets" role="group" aria-label={t.presets}>
-                  {[50, 100, 200, 0].map(value => <button key={value} type="button" disabled={isProcessing} aria-pressed={targetKb === value} onClick={() => setTargetKb(value)}>{value ? `${value} KB` : t.targetOff}</button>)}
+                  {[50, 100, 200, 0].map(value => <button key={value} type="button" disabled={isProcessing} aria-pressed={targetKb === value} onClick={() => setTargetKb(value)}>{value ? `${value}K` : t.targetOff}</button>)}
+                </div>
+                <span className="field-hint sr-only" id="target-hint">{t.targetHint}</span>
+              </div>
+
+              <div className="setting-cell">
+                <label htmlFor="compression-width">{t.maxWidth}</label>
+                <div className="number-with-unit"><input id="compression-width" min={0} type="number" value={maxWidth} disabled={isProcessing} onChange={event => setMaxWidth(Math.max(0, Number(event.target.value)))} aria-describedby="width-hint" /><span aria-hidden="true">px</span></div>
+                <span className="field-hint" id="width-hint">{t.widthHint}</span>
+              </div>
+            </div>
+
+            <div className="setting-grid-2">
+              <div className="setting-cell">
+                <span id="output-label" className="setting-label">{t.output}</span>
+                <div role="group" aria-labelledby="output-label" className="format-switch">
+                  {(["auto", "jpeg", "png", "webp"] as OutputFormat[]).map(value => (
+                    <button key={value} type="button" disabled={isProcessing} aria-pressed={format === value} onClick={() => setFormat(value)}>
+                      {value === "auto" ? t.auto : value === "jpeg" ? "JPG" : value === "png" ? "PNG" : "WebP"}
+                    </button>
+                  ))}
                 </div>
               </div>
-            </div>
-            <div className="setting-line">
-              <span id="output-label">{t.output}</span>
-              <div role="group" aria-labelledby="output-label" className="format-switch">
-                {(["auto", "jpeg", "png", "webp"] as OutputFormat[]).map(value => (
-                  <button key={value} type="button" disabled={isProcessing} aria-pressed={format === value} onClick={() => setFormat(value)}>
-                    {value === "auto" ? t.auto : value === "jpeg" ? "JPG" : value === "png" ? "PNG" : "WebP"}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="setting-line">
-              <label htmlFor="compression-quality">{t.quality}</label>
-              <div>
+
+              <div className="setting-cell">
+                <label htmlFor="compression-quality">{t.quality}</label>
                 <div className="quality-field">
                   <input id="compression-quality" min={20} max={100} type="range" value={quality} disabled={isProcessing || format === "png"} onChange={event => setQuality(Number(event.target.value))} aria-describedby={format === "png" ? "png-hint" : undefined} />
                   <output htmlFor="compression-quality">{quality}</output>
@@ -336,14 +335,15 @@ export function CompressorApp({
                 {format === "png" ? <span className="field-hint" id="png-hint">{t.pngHint}</span> : null}
               </div>
             </div>
-            <div className="setting-line">
-              <label htmlFor="compression-width">{t.maxWidth}</label>
-              <div>
-                <div className="number-with-unit"><input id="compression-width" min={0} type="number" value={maxWidth} disabled={isProcessing} onChange={event => setMaxWidth(Math.max(0, Number(event.target.value)))} aria-describedby="width-hint" /><span aria-hidden="true">px</span></div>
-                <span className="field-hint" id="width-hint">{t.widthHint}</span>
-              </div>
+
+            <div className="setting-drawers">
+              <BatchPresets tool="compress" locale={locale} settings={presetSettings} disabled={isProcessing || receiving} onApply={value => {
+                const preset = value as CompressionPreset;
+                setRename(preset.rename ?? { ...defaultRename }); setFormat(preset.format); setQuality(preset.quality); setTargetKb(preset.targetKb); setMaxWidth(preset.maxWidth);
+              }} />
+              <ExportSettings locale={locale} value={rename} onChange={setRename} names={completed.length ? completed.map(item => item.result!.outputName) : (format === "auto" ? [] : items.map(item=>item.file.name.replace(/\.[^.]+$/, "") + `-piczip.${format === "jpeg" ? "jpg" : format}`))} disabled={isProcessing || receiving} />
             </div>
-            <ExportSettings locale={locale} value={rename} onChange={setRename} names={completed.length ? completed.map(item => item.result!.outputName) : (format === "auto" ? [] : items.map(item=>item.file.name.replace(/\.[^.]+$/, "") + `-piczip.${format === "jpeg" ? "jpg" : format}`))} disabled={isProcessing || receiving} />
+
             <div className="compressor-actions">
               <button type="button" className="primary-button" onClick={() => void compressAll()} disabled={receiving || !items.length || isProcessing}>
                 {isProcessing ? <Loader2 size={15} className="animate-spin" /> : <ImageIcon size={15} />}{isProcessing ? t.compressing : t.compress}
