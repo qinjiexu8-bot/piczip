@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "404 - Page Not Found | PicZip",
+  description: "The requested page could not be found on PicZip.",
+};
 
 export default function NotFound() {
   return (
