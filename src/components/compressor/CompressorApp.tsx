@@ -291,7 +291,10 @@ export function CompressorApp({
               <span className="file-art" aria-hidden="true"><ImageIcon strokeWidth={1.1} /><ImageIcon strokeWidth={1.1} /></span>
               <span className="drop-title">{t.dropTitle}</span>
               <span className="drop-description">{t.fileTypes}</span>
-              <span className="choose-button"><Plus size={14} />{t.choose}</span>
+              <span className="choose-button"><Plus size={16} />{t.choose}</span>
+              <span className="drop-badges" aria-hidden="true">
+                <span>JPG</span><span>PNG</span><span>WebP</span>
+              </span>
               <span className="drop-footnote">{t.fileLimits}</span>
             </span>
           </label>
@@ -309,7 +312,7 @@ export function CompressorApp({
                   onChange={event => setTargetKb(Math.max(0, Number(event.target.value)))} aria-describedby="target-hint" /><span aria-hidden="true">KB</span></div>
                 <span className="field-hint" id="target-hint">{t.targetHint}</span>
                 <div className="target-presets" role="group" aria-label={t.presets}>
-                  {[0, 100, 200, 500].map(value => <button key={value} type="button" disabled={isProcessing} aria-pressed={targetKb === value} onClick={() => setTargetKb(value)}>{value ? `${value} KB` : t.targetOff}</button>)}
+                  {[50, 100, 200, 0].map(value => <button key={value} type="button" disabled={isProcessing} aria-pressed={targetKb === value} onClick={() => setTargetKb(value)}>{value ? `${value} KB` : t.targetOff}</button>)}
                 </div>
               </div>
             </div>
@@ -366,6 +369,9 @@ export function CompressorApp({
             const aboveTarget = !!(item.result?.targetBytes && item.result.compressedBytes > item.result.targetBytes);
             const status = item.status === "done" && aboveTarget ? "above" : item.status;
             const statusText = status === "above" ? t.above : status === "compressing" ? t.compressing : t[status];
+            const reductionPct = item.result && item.result.originalBytes > 0
+              ? Math.max(0, Math.min(99, Math.round(((item.result.originalBytes - item.result.compressedBytes) / item.result.originalBytes) * 100)))
+              : 0;
             return (
               <article key={item.id} className="result-row" data-file-id={item.id}>
                 <div className="result-file">
@@ -377,18 +383,32 @@ export function CompressorApp({
                   </div>
                 </div>
                 <div className="result-sizes">
-                  <span aria-label={`${t.originalLabel}: ${formatBytes(item.file.size)}`}>{formatBytes(item.file.size)}</span><ArrowDown size={11} className="-rotate-90" aria-hidden="true" />
-                  <strong><span data-compressed-bytes={item.result?.compressedBytes} data-output-mime={item.result?.mimeType} data-output-width={item.result?.width} data-output-height={item.result?.height}
-                    aria-label={`${t.outputLabel}: ${item.result ? formatBytes(item.result.compressedBytes) : "—"}`} title={item.result ? `${item.result.compressedBytes.toLocaleString(locale)} ${t.bytes} · ${formatResult(item.result, t.noReduction)}` : undefined}>
-                    {item.result ? formatBytes(item.result.compressedBytes) : "—"}
-                  </span></strong>
+                  <div className="result-sizes-line">
+                    <span aria-label={`${t.originalLabel}: ${formatBytes(item.file.size)}`}>{formatBytes(item.file.size)}</span><ArrowDown size={12} className="-rotate-90" aria-hidden="true" />
+                    <strong><span data-compressed-bytes={item.result?.compressedBytes} data-output-mime={item.result?.mimeType} data-output-width={item.result?.width} data-output-height={item.result?.height}
+                      aria-label={`${t.outputLabel}: ${item.result ? formatBytes(item.result.compressedBytes) : "—"}`} title={item.result ? `${item.result.compressedBytes.toLocaleString(locale)} ${t.bytes} · ${formatResult(item.result, t.noReduction)}` : undefined}>
+                      {item.result ? formatBytes(item.result.compressedBytes) : "—"}
+                    </span></strong>
+                  </div>
+                  {item.result && reductionPct > 0 ? (
+                    <div className="result-bar" aria-hidden="true">
+                      <span className="result-bar-fill" style={{ width: `${reductionPct}%` }} />
+                    </div>
+                  ) : null}
                 </div>
                 <span className="result-status" data-state={status}>
-                  {status === "done" ? <CheckCircle2 size={11} /> : status === "above" || status === "error" ? <CircleAlert size={11} /> : status === "compressing" ? <Loader2 size={11} className="animate-spin" /> : null}{statusText}
+                  {status === "done" && reductionPct > 0 ? (
+                    <>−{reductionPct}%</>
+                  ) : (
+                    <>
+                      {status === "done" ? <CheckCircle2 size={12} /> : status === "above" || status === "error" ? <CircleAlert size={12} /> : status === "compressing" ? <Loader2 size={12} className="animate-spin" /> : null}
+                      {statusText}
+                    </>
+                  )}
                 </span>
                 <div className="result-buttons">
-                  {item.result ? <button type="button" className="icon-button" onClick={() => item.result && void downloadResult(namedResults.get(item.id)!)} aria-label={`${t.downloadLabel} ${item.file.name}`}><Download size={15} /></button> : null}
-                  <button type="button" className="icon-button is-remove" onClick={() => removeItem(item.id)} aria-label={`${t.removeLabel} ${item.file.name}`}><Trash2 size={14} /></button>
+                  {item.result ? <button type="button" className="icon-button" onClick={() => item.result && void downloadResult(namedResults.get(item.id)!)} aria-label={`${t.downloadLabel} ${item.file.name}`}><Download size={16} /></button> : null}
+                  <button type="button" className="icon-button is-remove" onClick={() => removeItem(item.id)} aria-label={`${t.removeLabel} ${item.file.name}`}><Trash2 size={15} /></button>
                 </div>
                 {aboveTarget ? <p className="target-warning">{t.aboveHint}</p> : null}
               </article>

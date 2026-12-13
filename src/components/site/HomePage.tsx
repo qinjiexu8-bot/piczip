@@ -45,6 +45,8 @@ export function HomePage({ copy }: { copy: HomePageCopy }) {
         <ToolIntro
           title={copy.title}
           description={copy.description}
+          locale={copy.locale}
+          showTrustPills
         />
 
         <CompressorApp locale={copy.locale} />

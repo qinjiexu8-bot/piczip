@@ -160,7 +160,7 @@ export function SeoLandingPage({
       <Header />
       <main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-10 sm:px-8">
         <div className="tool-breadcrumb"><Breadcrumb locale={locale} items={[{ label: breadcrumbLabel }]} /></div>
-        <ToolIntro title={title} description={description} />
+        <ToolIntro title={title} description={description} locale={locale} showTrustPills />
 
         <section>
           <CompressorApp

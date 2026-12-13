@@ -11,7 +11,7 @@ import { featureGuideSlugs, type NewFeature } from '@/lib/next-features/catalog'
 export function FeaturePage({ locale, kind, children }: { locale: Locale; kind: NewFeature; children: ReactNode }) {
   const t = messages[locale][kind], c = messages[locale].common;
   return <div className="grain flex min-h-screen flex-col overflow-x-clip"><Header /><main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-7 sm:px-8">
-    <ToolIntro title={t.title} description={t.description} />
+    <ToolIntro title={t.title} description={t.description} locale={locale} showTrustPills />
     {children}
     <nav className="feature-related" aria-label={c.allTools}>
       <Link href={localePath(`/guides/${featureGuideSlugs[kind]}`, locale)}>{t.guide} →</Link>
