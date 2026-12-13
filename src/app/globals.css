@@ -602,3 +602,23 @@ html[lang="ja"] { --font-sans: var(--font-noto-sans), "Hiragino Sans", "Hiragino
  .pizyn-ad-copy { padding: 12px; }
  .pizyn-ad-copy h2 { font-size: 14px; }
 }
+
+/* Homepage core value proposition & verifiable proof section */
+.home-value-props { margin-top: 28px; padding: 34px 4px 12px; border-top: 1px solid var(--line); }
+.value-props-header { max-width: 720px; }
+.value-props-header h2 { margin-top: 10px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; font-weight: 700; letter-spacing: -.025em; color: #133a32; }
+.value-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 24px 0 0; }
+.value-stat { display: flex; flex-direction: column-reverse; gap: 4px; padding: 16px 18px; border: 1px solid #d9e5dc; border-radius: 14px; background: #f2f9f5; }
+.value-stat dd { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.02em; color: #087f6b; }
+.value-stat dt { font-size: 12px; font-weight: 550; color: #546861; }
+.value-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.value-card { padding: 22px; border: 1px solid #dae5dc; border-radius: 16px; background: #ffffff; box-shadow: 0 1px 2px rgba(23, 60, 54, .03), 0 8px 24px rgba(23, 60, 54, .04); }
+.value-card-icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #e8f5ee; color: #087f6b; }
+.value-card h3 { margin: 14px 0 0; font-size: 16px; font-weight: 650; line-height: 1.4; color: #153c34; }
+.value-card p { margin: 8px 0 0; font-size: 14px; line-height: 1.7; color: #586c63; }
+@media (max-width: 767px) {
+  .home-value-props { padding-top: 24px; }
+  .value-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .value-cards { grid-template-columns: 1fr; gap: 12px; }
+  .value-card { padding: 18px; }
+}

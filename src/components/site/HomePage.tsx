@@ -2,6 +2,7 @@ import { languageTags, type Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/routes";
 import { CompressionComparison } from "@/components/site/CompressionComparison";
 import { HomeFaq } from "@/components/site/HomeFaq";
+import { HomeValueProps } from "@/components/site/HomeValueProps";
 import { ToolIntro } from "@/components/site/ToolIntro";
 import { ToolLinks } from "@/components/image-tools/ToolLinks";
 import Link from "next/link";
@@ -52,6 +53,8 @@ export function HomePage({ copy }: { copy: HomePageCopy }) {
         <CompressorApp locale={copy.locale} />
 
         <CompressionComparison locale={copy.locale} />
+
+        <HomeValueProps locale={copy.locale} />
 
         <ToolLinks locale={copy.locale} />
 

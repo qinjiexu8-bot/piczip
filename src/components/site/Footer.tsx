@@ -32,6 +32,9 @@ export function Footer() {
             {label}
           </Link>
         ))}
+        <a href="mailto:support@piczip.app" className="hover:text-foreground">
+          {isChinese ? "联系我们" : "Contact"}
+        </a>
       </nav>
     </footer>
   );
