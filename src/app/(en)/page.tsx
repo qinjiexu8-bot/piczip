@@ -18,6 +18,7 @@ export default function Home() {
           "Compress JPG, PNG and WebP to a target size, adjust quality, and download your results individually or as a ZIP.",
         popularTitle: "Popular compression tasks",
         popularLinks: [
+          ["Passport & Visa Photo Maker", "/passport-photo"],
           ["Compress image to 50KB", "/compress-image-to-50kb"],
           ["Compress image to 100KB", "/compress-image-to-100kb"],
           ["Batch image compressor", "/batch-image-compressor"],

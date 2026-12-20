@@ -1,4 +1,5 @@
 import { guideSlugs } from "@/lib/guides/guide-slugs";
+import { passportSpecSlugs } from "@/lib/passport-photo/specs";
 import { addedLocales, isLocale, type Locale } from "./config";
 /** Pages available in Spanish, Brazilian Portuguese and Japanese. Chinese availability is listed separately below. */
 export const multilingualRoutes = ["/", "/compress-image-to-50kb", "/compress-image-to-100kb", "/heic-to-jpg", "/images-to-pdf", "/batch-workflow", "/pad-image", "/mosaic-image", "/watermark-image", "/resize-image", "/crop-image", "/convert-image", "/stitch-images", "/faq", "/about", "/tools", "/guide", ...guideSlugs.map(slug => `/guides/${slug}`)] as const;
@@ -49,6 +50,8 @@ export const localizedEnglishRoutes = [
   "/guides/reduce-png-size-for-email-signature",
   "/guides/compress-passport-photo-to-50kb",
   "/guides/compress-images-for-shopify-and-ecommerce",
+  "/passport-photo",
+  ...passportSpecSlugs.map((slug) => `/passport-photo/${slug}`),
 ] as const;
 
 export const englishOnlyRoutes = [] as const;

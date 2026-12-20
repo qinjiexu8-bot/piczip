@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, BookOpen, ChevronDown, CircleHelp, Grid2X2, Menu } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChevronDown, CircleHelp, Grid2X2, Menu, UserSquare2 } from "lucide-react";
 import { LanguageMenu } from "./LanguageMenu";
 import { siteMessages } from "@/lib/i18n/messages";
 import { getLocale, localePath, stripLocale } from "@/lib/i18n/routes";
@@ -19,6 +19,9 @@ export function Header() {
   const tools = directoryTools(locale);
   const header = useRef<HTMLElement>(null);
   const guideActive = normalized === "/guide" || normalized.startsWith("/guides/");
+  const passportActive = normalized === "/passport-photo" || normalized.startsWith("/passport-photo/");
+  const passportHref = locale === "zh" ? "/zh/passport-photo" : "/passport-photo";
+  const passportLabel = locale === "zh" ? "证件照" : "Passport Photo";
   const directoryActive = normalized === "/tools" || tools.slice(3).some(tool => isToolActive(normalized, tool.path));
 
   const closeMenus = () => header.current?.querySelectorAll<HTMLDetailsElement>(".nav-disclosure[open]").forEach(menu => menu.removeAttribute("open"));
@@ -60,6 +63,11 @@ export function Header() {
             className={`site-nav-link ${isToolActive(normalized, tool.path) ? "is-active" : ""}`}>
             <tool.icon size={17} strokeWidth={1.7} aria-hidden="true" /><span>{tool.label}</span>
           </Link>)}
+          <Link href={passportHref} onClick={closeMenus}
+            aria-current={passportActive ? "page" : undefined}
+            className={`site-nav-link ${passportActive ? "is-active" : ""}`}>
+            <UserSquare2 size={17} strokeWidth={1.7} aria-hidden="true" /><span>{passportLabel}</span>
+          </Link>
           <details key={`tools-${pathname}`} className={`nav-tools-menu nav-disclosure ${directoryActive ? "has-active-tool" : ""}`} onKeyDown={escapeMenu}
             onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) event.currentTarget.removeAttribute("open"); }}>
             <summary className="site-nav-link"><Grid2X2 size={16} aria-hidden="true" /><span>{copy.all}</span><ChevronDown size={13} className="nav-chevron" aria-hidden="true" /></summary>
@@ -83,6 +91,7 @@ export function Header() {
           onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) event.currentTarget.removeAttribute("open"); }}>
           <summary aria-label={t.openMenu}><Menu size={22} aria-hidden="true" /></summary>
           <nav aria-label={t.mobileNav} className="mobile-nav-panel">
+            <Link className="mobile-all-tools" href={passportHref} onClick={closeMenus} aria-current={passportActive ? "page" : undefined}><UserSquare2 size={19} aria-hidden="true" /><span>{passportLabel}</span><ArrowUpRight size={17} aria-hidden="true" /></Link>
             <Link className="mobile-all-tools" href={localePath("/tools", locale)} onClick={closeMenus} aria-current={normalized === "/tools" ? "page" : undefined}><Grid2X2 size={19} aria-hidden="true" /><span>{copy.all}</span><ArrowUpRight size={17} aria-hidden="true" /></Link>
             {toolGroups.map(group => <details className="mobile-category" key={group}>
               <summary><span>{copy.groups[group]}</span><ChevronDown size={16} aria-hidden="true" /></summary>

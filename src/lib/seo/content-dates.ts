@@ -1,5 +1,6 @@
 import legacyDescriptions from "@/lib/guides/legacy-descriptions.json";
 import chineseGuides from "@/lib/guides/translations/zh.json";
+import { passportSpecSlugs } from "@/lib/passport-photo/specs";
 import { stripLocale } from "@/lib/i18n/routes";
 
 /**
@@ -69,6 +70,10 @@ const toolLastModified: Record<string, string> = {
   ...Object.fromEntries([
     "/privacy", "/terms", "/contact",
   ].map(path => [path, "2026-12-13"])),
+  ...Object.fromEntries([
+    "/passport-photo",
+    ...passportSpecSlugs.map(slug => `/passport-photo/${slug}`),
+  ].map(path => [path, "2026-12-20"])),
 };
 
 /** Returns the `<lastmod>` for a route, or `undefined` when no real date exists. */
