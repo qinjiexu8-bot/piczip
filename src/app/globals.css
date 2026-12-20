@@ -137,12 +137,13 @@ main [id] { scroll-margin-top: calc(var(--site-header-height) + 16px); }
 /* Compact, shared introduction: give the working area the first screen. */
 .tool-intro { padding: 22px 2px 24px; }
 .tool-intro-copy { min-width: 0; max-width: 880px; }
-.tool-intro-hero { padding: 26px 2px 28px; text-align: center; }
-.tool-intro-hero .tool-intro-copy { margin-inline: auto; max-width: 740px; }
-.trust-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.tool-intro-hero { padding: 20px 2px 24px; text-align: center; }
+.tool-intro-hero .tool-intro-copy { margin-inline: auto; max-width: 960px; }
+.tool-intro-hero .tool-intro-copy > p { margin-inline: auto; max-width: 740px; }
+.trust-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
 .trust-pills li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid #cde2d4; border-radius: 999px; background: #edf7f1; color: #0e6655; font-size: 12px; font-weight: 600; line-height: 1.4; }
 .trust-pills li svg { flex-shrink: 0; color: #087f6b; }
-.tool-intro h1 { margin: 0; font-family: var(--font-sans); font-size: clamp(30px, 3.4vw, 42px); line-height: 1.2; font-weight: 700; letter-spacing: -.03em; color: #133a32; text-wrap: balance; }
+.tool-intro h1 { margin: 0; font-family: var(--font-sans); font-size: clamp(28px, 3vw, 38px); line-height: 1.2; font-weight: 700; letter-spacing: -.03em; color: #133a32; text-wrap: balance; }
 .tool-intro-copy > p { margin: 12px 0 0; font-size: 15px; line-height: 1.7; color: #546861; }
 .tool-breadcrumb > nav { margin-bottom: 0; }
 .tool-breadcrumb + .tool-intro { padding-top: 14px; }
