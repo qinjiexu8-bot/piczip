@@ -58,16 +58,16 @@ export function Header() {
       </Link>
       <div className="header-actions">
         <nav aria-label={t.mainNav} className="site-desktop-nav hidden items-center lg:flex">
-          {tools.slice(0, 3).map(tool => <Link key={tool.id} href={localePath(tool.path, locale)} onClick={closeMenus}
-            aria-current={isToolActive(normalized, tool.path) ? "page" : undefined}
-            className={`site-nav-link ${isToolActive(normalized, tool.path) ? "is-active" : ""}`}>
-            <tool.icon size={17} strokeWidth={1.7} aria-hidden="true" /><span>{tool.label}</span>
-          </Link>)}
           <Link href={passportHref} onClick={closeMenus}
             aria-current={passportActive ? "page" : undefined}
             className={`site-nav-link ${passportActive ? "is-active" : ""}`}>
             <UserSquare2 size={17} strokeWidth={1.7} aria-hidden="true" /><span>{passportLabel}</span>
           </Link>
+          {tools.slice(0, 3).map(tool => <Link key={tool.id} href={localePath(tool.path, locale)} onClick={closeMenus}
+            aria-current={isToolActive(normalized, tool.path) ? "page" : undefined}
+            className={`site-nav-link ${isToolActive(normalized, tool.path) ? "is-active" : ""}`}>
+            <tool.icon size={17} strokeWidth={1.7} aria-hidden="true" /><span>{tool.label}</span>
+          </Link>)}
           <details key={`tools-${pathname}`} className={`nav-tools-menu nav-disclosure ${directoryActive ? "has-active-tool" : ""}`} onKeyDown={escapeMenu}
             onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) event.currentTarget.removeAttribute("open"); }}>
             <summary className="site-nav-link"><Grid2X2 size={16} aria-hidden="true" /><span>{copy.all}</span><ChevronDown size={13} className="nav-chevron" aria-hidden="true" /></summary>
