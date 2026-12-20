@@ -509,7 +509,7 @@ export function PassportPhotoApp({
                 <div>
                   <strong>{t.checks.size}</strong>
                   <span>
-                    {estimatedKb !== null ? `${estimatedKb} KB` : sizeLimitText} ({sizeLimitText})
+                    {estimatedKb !== null ? `${estimatedKb} KB / ${sizeLimitText}` : sizeLimitText}
                   </span>
                 </div>
               </li>
