@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
+  Check,
   CheckCircle2,
+  ChevronDown,
   Download,
   Eye,
   EyeOff,
@@ -12,6 +14,7 @@ import {
   Plus,
   Printer,
   RotateCcw,
+  Search,
   ShieldCheck,
   Upload,
 } from "lucide-react";
@@ -32,6 +35,10 @@ import {
 const uiCopy = {
   en: {
     specLabel: "Document preset",
+    searchPlaceholder: "Search country, visa, or exam...",
+    noMatches: "No matching presets",
+    groupVisa: "Passport & Visa",
+    groupExam: "Exams & National IDs",
     dropTitle: "Drop your portrait photo here",
     dropSub: "JPG, PNG, or WebP · Stays 100% on your device",
     chooseBtn: "Choose photo",
@@ -75,6 +82,10 @@ const uiCopy = {
   },
   zh: {
     specLabel: "证件 / 签证规格",
+    searchPlaceholder: "搜索国家、签证或考试（如 美国 / 申根 / 一寸）...",
+    noMatches: "未找到匹配规格",
+    groupVisa: "签证与护照",
+    groupExam: "考试与证件照",
     dropTitle: "拖入或选择你的正面照片",
     dropSub: "支持 JPG、PNG、WebP · 100% 本地浏览器处理，绝不上传",
     chooseBtn: "选择照片",
@@ -167,16 +178,49 @@ export function PassportPhotoApp({
   const [bgCheck, setBgCheck] = useState<BgCheckResult | null>(null);
   const [estimatedKb, setEstimatedKb] = useState<number | null>(null);
   const [busyMode, setBusyMode] = useState<"digital" | "sheet" | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const dragRef = useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
+
+  const filteredSpecs = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return passportSpecs;
+    return passportSpecs.filter((item) => {
+      const c = item.copy[locale];
+      const hay = `${c.country} ${c.name} ${c.shortLabel} ${item.physicalLabel} ${item.slug}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [searchQuery, locale]);
 
   // Sync background default when user switches document spec
   const handleSpecChange = (newSlug: string) => {
     setSelectedSlug(newSlug);
     const next = passportSpecs.find((s) => s.slug === newSlug) ?? passportSpecs[0];
     setTransform((prev) => ({ ...prev, offsetX: 0, offsetY: 0, bgColor: next.defaultBgHex }));
+    setMenuOpen(false);
+    setSearchQuery("");
   };
 
   const loadFile = useCallback((file: File | undefined) => {
@@ -306,18 +350,76 @@ export function PassportPhotoApp({
 
       {allowSpecSwitch ? (
         <div className="passport-spec-bar">
-          <label htmlFor="passport-spec-select">{t.specLabel}</label>
-          <select
-            id="passport-spec-select"
-            value={selectedSlug}
-            onChange={(e) => handleSpecChange(e.target.value)}
-          >
-            {passportSpecs.map((item) => (
-              <option key={item.slug} value={item.slug}>
-                {item.copy[locale].name} — {item.physicalLabel}
-              </option>
-            ))}
-          </select>
+          <span className="passport-spec-label" id="passport-spec-label">{t.specLabel}</span>
+          <div className="passport-combobox" ref={menuRef}>
+            <button
+              type="button"
+              className={`passport-combo-trigger ${menuOpen ? "is-open" : ""}`}
+              aria-haspopup="listbox"
+              aria-expanded={menuOpen}
+              aria-labelledby="passport-spec-label"
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              <span className="passport-combo-value">
+                <strong>{spec.copy[locale].name}</strong>
+                <small>{spec.physicalLabel}</small>
+              </span>
+              <ChevronDown size={16} className="passport-combo-chevron" aria-hidden="true" />
+            </button>
+
+            {menuOpen ? (
+              <div className="passport-combo-popover" role="listbox" aria-labelledby="passport-spec-label">
+                <div className="passport-combo-search">
+                  <Search size={14} aria-hidden="true" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={t.searchPlaceholder}
+                    autoFocus
+                  />
+                </div>
+                <div className="passport-combo-list">
+                  {(["visa", "exam"] as const).map((cat) => {
+                    const groupItems = filteredSpecs.filter((s) => s.category === cat);
+                    if (groupItems.length === 0) return null;
+                    return (
+                      <div key={cat} className="passport-combo-group">
+                        <div className="passport-combo-group-title">
+                          {cat === "visa" ? t.groupVisa : t.groupExam}
+                        </div>
+                        {groupItems.map((item) => {
+                          const active = item.slug === selectedSlug;
+                          return (
+                            <button
+                              key={item.slug}
+                              type="button"
+                              role="option"
+                              aria-selected={active}
+                              className={`passport-combo-option ${active ? "is-selected" : ""}`}
+                              onClick={() => handleSpecChange(item.slug)}
+                            >
+                              <span className="passport-combo-option-main">
+                                <strong>{item.copy[locale].name}</strong>
+                                <small>{item.physicalLabel}</small>
+                              </span>
+                              <span className="passport-combo-option-meta">
+                                {item.widthPx}×{item.heightPx}px
+                              </span>
+                              {active ? <Check size={15} className="passport-combo-check" aria-hidden="true" /> : null}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    );
+                  })}
+                  {filteredSpecs.length === 0 ? (
+                    <p className="passport-combo-empty">{t.noMatches}</p>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
+          </div>
           <span className="passport-spec-pill">
             {spec.widthPx}×{spec.heightPx}px · {spec.dpi} DPI · {sizeLimitText}
           </span>

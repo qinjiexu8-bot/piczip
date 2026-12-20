@@ -591,8 +591,34 @@ html[lang="ja"] { --font-sans: var(--font-noto-sans), "Hiragino Sans", "Hiragino
 /* Passport & ID Photo Maker Workspace */
 .passport-app-card { border: 1px solid #dae5dc; border-radius: 18px; background: #ffffff; padding: 20px 22px; box-shadow: 0 1px 2px rgba(23, 60, 54, .04), 0 12px 32px rgba(23, 60, 54, .06); }
 .passport-spec-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #e9efe9; }
-.passport-spec-bar label { font-size: 13px; font-weight: 650; color: #153c34; }
-.passport-spec-bar select { flex: 1; min-width: 240px; max-width: 440px; height: 38px; padding: 0 12px; border: 1px solid #d4e0d7; border-radius: 9px; background: #f8fbf9; color: #163d34; font-size: 13px; font-weight: 550; }
+.passport-spec-label { font-size: 13px; font-weight: 650; color: #153c34; white-space: nowrap; }
+.passport-combobox { position: relative; flex: 1; min-width: 260px; max-width: 470px; }
+.passport-combo-trigger { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 40px; padding: 6px 12px; border: 1px solid #d4e0d7; border-radius: 10px; background: #f8fbf9; color: #163d34; text-align: left; transition: border-color .15s, background .15s, box-shadow .15s; }
+.passport-combo-trigger:hover { border-color: #9ec5b1; background: #ffffff; }
+.passport-combo-trigger.is-open { border-color: #087f6b; background: #ffffff; box-shadow: 0 0 0 3px rgba(8, 127, 107, .12); }
+.passport-combo-value { display: flex; align-items: baseline; gap: 8px; min-width: 0; overflow: hidden; }
+.passport-combo-value strong { font-size: 13px; font-weight: 650; color: #153c34; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.passport-combo-value small { font-size: 11px; color: #63786e; white-space: nowrap; flex-shrink: 0; }
+.passport-combo-chevron { flex-shrink: 0; color: #546c62; transition: transform .18s ease; }
+.passport-combo-trigger.is-open .passport-combo-chevron { transform: rotate(180deg); color: #087f6b; }
+.passport-combo-popover { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 50; border: 1px solid #d4e0d7; border-radius: 14px; background: #ffffff; box-shadow: 0 16px 40px rgba(23, 60, 54, .14), 0 2px 6px rgba(23, 60, 54, .06); overflow: hidden; }
+.passport-combo-search { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #e9efe9; background: #fafcfa; color: #63786e; }
+.passport-combo-search input { width: 100%; border: 0; background: transparent; color: #153c34; font-size: 13px; outline: none; }
+.passport-combo-search input::placeholder { color: #83968c; }
+.passport-combo-list { max-height: 320px; overflow-y: auto; padding: 6px; overscroll-behavior: contain; }
+.passport-combo-group + .passport-combo-group { margin-top: 6px; padding-top: 6px; border-top: 1px solid #eef3ef; }
+.passport-combo-group-title { padding: 4px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #6d8177; }
+.passport-combo-option { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 9px; background: transparent; text-align: left; transition: background .12s; }
+.passport-combo-option:hover { background: #eef7f2; }
+.passport-combo-option.is-selected { background: #e3f4eb; }
+.passport-combo-option-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.passport-combo-option-main strong { font-size: 13px; font-weight: 600; color: #153c34; line-height: 1.35; }
+.passport-combo-option.is-selected .passport-combo-option-main strong { color: #086e5c; }
+.passport-combo-option-main small { font-size: 11px; color: #64786e; margin-top: 1px; }
+.passport-combo-option-meta { font-size: 11px; font-weight: 600; color: #546c62; background: #f2f7f4; padding: 2px 7px; border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.passport-combo-option.is-selected .passport-combo-option-meta { background: #ffffff; color: #087f6b; }
+.passport-combo-check { flex-shrink: 0; color: #087f6b; }
+.passport-combo-empty { padding: 18px 12px; text-align: center; font-size: 13px; color: #6c8076; }
 .passport-spec-pill { margin-left: auto; padding: 5px 12px; border-radius: 999px; background: #eaf6ef; color: #0b6c5a; font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .passport-workspace { display: grid; grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr); gap: 22px; align-items: stretch; }
 .passport-stage-col { display: flex; flex-direction: column; min-width: 0; }
