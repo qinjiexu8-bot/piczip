@@ -1,4 +1,12 @@
-export type PassportLocale = "en" | "zh";
+import { intlPassportCopy } from "./intl-specs";
+
+export const passportLocales = ["en", "zh", "es", "ja"] as const;
+export type PassportLocale = (typeof passportLocales)[number];
+export type BasePassportLocale = "en" | "zh";
+
+export function isPassportLocale(value: string): value is PassportLocale {
+  return (passportLocales as readonly string[]).includes(value);
+}
 
 export type PassportSpecCopy = {
   country: string;
@@ -30,7 +38,7 @@ export type PassportSpec = {
   headMaxPct: number;
   eyeFromTopPct: number;
   defaultBgHex: string;
-  copy: Record<PassportLocale, PassportSpecCopy>;
+  copy: Record<BasePassportLocale, PassportSpecCopy>;
 };
 
 export const passportSpecs: PassportSpec[] = [
@@ -1116,4 +1124,9 @@ export const passportSpecSlugs = passportSpecs.map((s) => s.slug);
 
 export function getPassportSpec(slug: string): PassportSpec | undefined {
   return passportSpecs.find((s) => s.slug === slug);
+}
+
+export function getPassportSpecCopy(spec: PassportSpec, locale: PassportLocale): PassportSpecCopy {
+  if (locale === "en" || locale === "zh") return spec.copy[locale];
+  return intlPassportCopy[locale][spec.slug] ?? spec.copy.en;
 }

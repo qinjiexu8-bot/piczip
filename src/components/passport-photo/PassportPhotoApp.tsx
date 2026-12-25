@@ -19,6 +19,7 @@ import {
   Upload,
 } from "lucide-react";
 import {
+  getPassportSpecCopy,
   passportSpecs,
   type PassportLocale,
   type PassportSpec,
@@ -127,6 +128,100 @@ const uiCopy = {
       { label: "证件红", hex: "#d93025" },
     ],
   },
+  es: {
+    specLabel: "Formato de documento",
+    searchPlaceholder: "Buscar país, visa o examen (ej. EE. UU., Schengen)...",
+    noMatches: "Sin formatos coincidentes",
+    groupVisa: "Pasaporte y Visa",
+    groupExam: "Exámenes y Carnés",
+    dropTitle: "Arrastra tu foto de retrato aquí",
+    dropSub: "JPG, PNG o WebP · 100 % local en tu dispositivo",
+    chooseBtn: "Elegir foto",
+    changeBtn: "Cambiar foto",
+    dragHint: "Arrastra la foto para alinear coronilla y barbilla en las guías verdes",
+    showGuides: "Guías",
+    zoom: "Zoom",
+    rotate: "Enderezar",
+    flip: "Voltear",
+    reset: "Restablecer",
+    bgReplace: "Limpiar / cambiar fondo",
+    bgColor: "Fondo",
+    bgTolerance: "Intensidad",
+    bgNote: "Ideal para paredes lisas claras. Ajusta la intensidad para quitar sombras sin afectar el cabello.",
+    checklistTitle: "Verificador de cumplimiento",
+    checks: {
+      dimensions: "Dimensiones exactas",
+      resolution: "Nitidez de origen",
+      resolutionOk: "Suficiente para salida nítida",
+      resolutionLow: "Foto original pequeña; puede verse suave",
+      dpi: "Resolución de impresión",
+      size: "Límite de tamaño",
+      bg: "Iluminación del fondo",
+      bgOk: "Bordes claros y uniformes",
+      bgWarn: "Bordes oscuros o desiguales; prueba limpiar fondo",
+      privacy: "Privacidad garantizada",
+      privacyOk: "0 bytes subidos (navegador local)",
+    },
+    downloadDigital: "Descargar JPG digital",
+    downloadSheet: "Descargar hoja 4×6",
+    exporting: "Generando...",
+    guideCrown: "Zona superior",
+    guideEye: "Línea de ojos",
+    guideChin: "Línea de barbilla",
+    bgPresets: [
+      { label: "Blanco", hex: "#ffffff" },
+      { label: "Gris claro", hex: "#f2f4f7" },
+      { label: "Azul ID", hex: "#438edb" },
+      { label: "Rojo ID", hex: "#d93025" },
+    ],
+  },
+  ja: {
+    specLabel: "証明写真の規格",
+    searchPlaceholder: "国名・ビザ・試験名で検索（例: 日本 / 米国 / 35×45）...",
+    noMatches: "一致する規格がありません",
+    groupVisa: "パスポート・ビザ",
+    groupExam: "試験・標準証明写真",
+    dropTitle: "顔写真をここにドロップ",
+    dropSub: "JPG・PNG・WebP 対応 · 100% ブラウザ内ローカル処理",
+    chooseBtn: "写真を選択",
+    changeBtn: "写真を変更",
+    dragHint: "写真をドラッグして頭頂部とあごを緑色のガイド線内に合わせてください",
+    showGuides: "ガイド線",
+    zoom: "拡大",
+    rotate: "傾き補正",
+    flip: "反転",
+    reset: "リセット",
+    bgReplace: "背景を明るくする / 色を変更",
+    bgColor: "背景色",
+    bgTolerance: "強さ",
+    bgNote: "無地や明るい壁の写真に最適です。髪の輪郭を保ちながら影を軽減できます。",
+    checklistTitle: "6項目コンプライアンス診断",
+    checks: {
+      dimensions: "出力ピクセル規格",
+      resolution: "元画像の解像度",
+      resolutionOk: "鮮明な出力に十分な解像度",
+      resolutionLow: "元画像が小さく拡大時にぼやける可能性",
+      dpi: "印刷解像度ヘッダー",
+      size: "ファイルサイズ上限",
+      bg: "背景の明るさ・均一性",
+      bgOk: "四隅が明るく均一です",
+      bgWarn: "背景が暗め・ムラあり（背景補正推奨）",
+      privacy: "プライバシー保護",
+      privacyOk: "サーバー送信 0 バイト（完全ローカル）",
+    },
+    downloadDigital: "デジタル JPG を保存",
+    downloadSheet: "4×6 印刷シートを保存",
+    exporting: "作成中...",
+    guideCrown: "頭頂部ゾーン",
+    guideEye: "目の位置ライン",
+    guideChin: "あごの位置ライン",
+    bgPresets: [
+      { label: "白", hex: "#ffffff" },
+      { label: "淡いグレー", hex: "#f2f4f7" },
+      { label: "証明青", hex: "#438edb" },
+      { label: "証明赤", hex: "#d93025" },
+    ],
+  },
 };
 
 function defaultTransform(spec: PassportSpec): TransformState {
@@ -208,7 +303,7 @@ export function PassportPhotoApp({
     const q = searchQuery.trim().toLowerCase();
     if (!q) return passportSpecs;
     return passportSpecs.filter((item) => {
-      const c = item.copy[locale];
+      const c = getPassportSpecCopy(item, locale);
       const hay = `${c.country} ${c.name} ${c.shortLabel} ${item.physicalLabel} ${item.slug}`.toLowerCase();
       return hay.includes(q);
     });
@@ -336,7 +431,7 @@ export function PassportPhotoApp({
   const chinBottomPct = Math.min(92, crownTopPct + Math.round((spec.headMinPct + spec.headMaxPct) / 2));
 
   return (
-    <section className="passport-app-card" aria-label={spec.copy[locale].name}>
+    <section className="passport-app-card" aria-label={getPassportSpecCopy(spec, locale).name}>
       <input
         ref={fileInputRef}
         type="file"
@@ -361,7 +456,7 @@ export function PassportPhotoApp({
               onClick={() => setMenuOpen((v) => !v)}
             >
               <span className="passport-combo-value">
-                <strong>{spec.copy[locale].name}</strong>
+                <strong>{getPassportSpecCopy(spec, locale).name}</strong>
                 <small>{spec.physicalLabel}</small>
               </span>
               <ChevronDown size={16} className="passport-combo-chevron" aria-hidden="true" />
@@ -400,7 +495,7 @@ export function PassportPhotoApp({
                               onClick={() => handleSpecChange(item.slug)}
                             >
                               <span className="passport-combo-option-main">
-                                <strong>{item.copy[locale].name}</strong>
+                                <strong>{getPassportSpecCopy(item, locale).name}</strong>
                                 <small>{item.physicalLabel}</small>
                               </span>
                               <span className="passport-combo-option-meta">

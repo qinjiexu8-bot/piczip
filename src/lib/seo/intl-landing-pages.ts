@@ -85,6 +85,14 @@ export const intlLandingPages: Record<AddedLocale, Record<IntlCompressSlug, Intl
       ],
       relatedGuides: [
         {
+          label: "Creador de fotos de pasaporte, visa y examen (300 DPI + KB exactos)",
+          href: "/es/passport-photo",
+        },
+        {
+          label: "Foto Visa Schengen 35×45 mm — Creador y verificador gratis",
+          href: "/es/passport-photo/schengen-visa",
+        },
+        {
           label: "Guía: comprimir una imagen a 100 KB sin subirla",
           href: "/es/guides/compress-image-to-100kb-without-uploading",
         },
@@ -356,6 +364,14 @@ export const intlLandingPages: Record<AddedLocale, Record<IntlCompressSlug, Intl
         },
       ],
       relatedGuides: [
+        {
+          label: "パスポート・ビザ・証明写真作成（300 DPI・KB自動調整）",
+          href: "/ja/passport-photo",
+        },
+        {
+          label: "日本ビザ・eVISA 証明写真作成（45×45 mm）",
+          href: "/ja/passport-photo/japan-visa",
+        },
         {
           label: "ガイド：アップロードせずに画像を100KB以下へ圧縮",
           href: "/ja/guides/compress-image-to-100kb-without-uploading",

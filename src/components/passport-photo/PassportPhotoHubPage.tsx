@@ -5,7 +5,8 @@ import { Header } from "@/components/site/Header";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { ToolIntro } from "@/components/site/ToolIntro";
 import { PassportPhotoApp } from "./PassportPhotoApp";
-import { passportSpecs, type PassportLocale } from "@/lib/passport-photo/specs";
+import { localePath } from "@/lib/i18n/routes";
+import { getPassportSpecCopy, passportSpecs, type PassportLocale } from "@/lib/passport-photo/specs";
 
 const hubCopy = {
   en: {
@@ -30,6 +31,9 @@ const hubCopy = {
         body: "Export 6–12 exact-scale photos onto one 4×6 inch (1800×1200px) sheet with cut marks and print at any pharmacy or kiosk for pennies.",
       },
     ],
+    compress50kbTitle: "Only need to shrink an existing ID photo under 50 KB or 100 KB?",
+    compress50kbLink: "Compress Image to 50 KB",
+    compress100kbLink: "Compress Image to 100 KB",
   },
   zh: {
     breadcrumb: "证件照与签证照",
@@ -53,19 +57,85 @@ const hubCopy = {
         body: "一键排满 6–12 张精确毫米尺寸照片并附裁剪线，直接拿去照相馆或便利店冲印，立省几十元拍照费。",
       },
     ],
+    compress50kbTitle: "只需要把已有证件照压缩到 50 KB 或 100 KB？",
+    compress50kbLink: "压缩图片到 50 KB",
+    compress100kbLink: "压缩图片到 100 KB",
+  },
+  es: {
+    breadcrumb: "Foto Pasaporte y Carné",
+    title: "Creador gratis de fotos de pasaporte, visa y examen",
+    description:
+      "Recorta según normas oficiales por país, alinea la cabeza, incrusta 300 DPI, ajusta el peso exacto en KB y exporta JPG digital o hoja imprimible 4×6, 100 % local en tu navegador.",
+    visaHeading: "Formatos de pasaporte y visa (9 países)",
+    examHeading: "Formatos de exámenes y carné (6 formatos)",
+    whyTitle: "¿Por qué crear fotos de pasaporte en local?",
+    whyItems: [
+      {
+        heading: "Cero subidas para documentos privados",
+        body: "A diferencia de herramientas en la nube que suben tu rostro a servidores externos, PicZip procesa cada píxel solo dentro de tu navegador.",
+      },
+      {
+        heading: "300 DPI reales + límite exacto en KB",
+        body: "Escribe automáticamente la cabecera JFIF de 300 DPI y comprime con precisión a 20–50 KB o ≤240 KB según el portal.",
+      },
+      {
+        heading: "Hoja imprimible 4×6 gratis sin marca de agua",
+        body: "Exporta de 6 a 12 fotos a escala milimétrica exacta en una hoja 4×6 (1800×1200 px) con marcas de corte para imprimir barato.",
+      },
+    ],
+    compress50kbTitle: "¿Solo necesitas reducir una foto existente a 50 KB o 100 KB?",
+    compress50kbLink: "Comprimir imagen a 50 KB",
+    compress100kbLink: "Comprimir imagen a 100 KB",
+  },
+  ja: {
+    breadcrumb: "証明写真・ビザ写真",
+    title: "無料・ローカル対応 パスポート・ビザ・証明写真作成",
+    description:
+      "15種類の各国パスポート・ビザ・試験規格に対応。顔比率ガイド、6項目チェック、300 DPI 書き込み、厳密な KB 圧縮、4×6 印刷シート出力までブラウザ内で完結します。",
+    visaHeading: "パスポート・ビザ規格（9 か国・地域）",
+    examHeading: "試験・標準証明写真規格（6 種類）",
+    whyTitle: "ブラウザ内ローカルで証明写真を作る理由",
+    whyItems: [
+      {
+        heading: "顔写真をサーバーへ一切送信しない",
+        body: "クラウド型ツールと違い、トリミングや背景補正はすべてお使いの端末内で処理されるためプライバシーが守られます。",
+      },
+      {
+        heading: "実データ 300 DPI + 正確な KB 調整",
+        body: "300 DPI の JFIF ヘッダーを自動付与し、20–50 KB や 240 KB 以下などの厳しいオンライン申請条件に合わせます。",
+      },
+      {
+        heading: "透かしなしの 4×6 印刷シートを無料保存",
+        body: "実寸ミリ規格で 6〜12 枚並べた 4×6 インチ（1800×1200 px）シートを書き出せるので、コンビニ印刷で大幅に節約できます。",
+      },
+    ],
+    compress50kbTitle: "既存の証明写真を 50 KB や 100 KB 以下に圧縮したいだけですか？",
+    compress50kbLink: "画像を 50 KB に圧縮",
+    compress100kbLink: "画像を 100 KB に圧縮",
   },
 };
 
 export function PassportPhotoHubPage({ locale }: { locale: PassportLocale }) {
   const t = hubCopy[locale];
-  const prefix = locale === "zh" ? "/zh/passport-photo" : "/passport-photo";
+  const prefix = localePath("/passport-photo", locale);
   const visaSpecs = passportSpecs.filter((s) => s.category === "visa");
   const examSpecs = passportSpecs.filter((s) => s.category === "exam");
+  const defaultSlug =
+    locale === "zh" ? "china-id-1-inch" : locale === "ja" ? "japan-visa" : locale === "es" ? "schengen-visa" : "us-passport";
+
+  const appName =
+    locale === "zh"
+      ? "PicZip 本地签证与证件照制作工具"
+      : locale === "es"
+        ? "PicZip Creador Local de Fotos de Pasaporte y Visa"
+        : locale === "ja"
+          ? "PicZip ローカル証明写真・パスポート写真作成ツール"
+          : "PicZip Local Passport & Visa Photo Maker";
 
   const appSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: locale === "zh" ? "PicZip 本地签证与证件照制作工具" : "PicZip Local Passport & Visa Photo Maker",
+    name: appName,
     applicationCategory: "MultimediaApplication",
     operatingSystem: "Any",
     url: `https://piczip.app${prefix}`,
@@ -84,7 +154,7 @@ export function PassportPhotoHubPage({ locale }: { locale: PassportLocale }) {
 
         <PassportPhotoApp
           locale={locale}
-          initialSlug={locale === "zh" ? "china-id-1-inch" : "us-passport"}
+          initialSlug={defaultSlug}
           allowSpecSwitch
         />
 
@@ -99,11 +169,11 @@ export function PassportPhotoHubPage({ locale }: { locale: PassportLocale }) {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-[#087f6b]">{spec.copy[locale].country}</span>
+                    <span className="text-xs font-semibold text-[#087f6b]">{getPassportSpecCopy(spec, locale).country}</span>
                     <ArrowUpRight size={14} className="text-slate-400 group-hover:text-[#087f6b]" aria-hidden="true" />
                   </div>
                   <h3 className="mt-1 text-base font-semibold text-[#153c34] group-hover:text-[#087f6b]">
-                    {spec.copy[locale].name}
+                    {getPassportSpecCopy(spec, locale).name}
                   </h3>
                   <p className="mt-1.5 text-xs text-[#5c7067]">
                     {spec.widthPx}×{spec.heightPx}px · {spec.dpi} DPI · {spec.minKb ? `${spec.minKb}–${spec.maxKb} KB` : `≤ ${spec.maxKb} KB`}
@@ -125,11 +195,11 @@ export function PassportPhotoHubPage({ locale }: { locale: PassportLocale }) {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-[#087f6b]">{spec.copy[locale].country}</span>
+                    <span className="text-xs font-semibold text-[#087f6b]">{getPassportSpecCopy(spec, locale).country}</span>
                     <ArrowUpRight size={14} className="text-slate-400 group-hover:text-[#087f6b]" aria-hidden="true" />
                   </div>
                   <h3 className="mt-1 text-base font-semibold text-[#153c34] group-hover:text-[#087f6b]">
-                    {spec.copy[locale].name}
+                    {getPassportSpecCopy(spec, locale).name}
                   </h3>
                   <p className="mt-1.5 text-xs text-[#5c7067]">
                     {spec.widthPx}×{spec.heightPx}px · {spec.dpi} DPI · {spec.minKb ? `${spec.minKb}–${spec.maxKb} KB` : `≤ ${spec.maxKb} KB`}
@@ -149,6 +219,17 @@ export function PassportPhotoHubPage({ locale }: { locale: PassportLocale }) {
                 <p className="mt-2 text-sm leading-6 text-[#586c63]">{item.body}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#dce8df] bg-[#f4fbf7] px-4 py-3">
+            <span className="text-sm font-medium text-[#153c34]">{t.compress50kbTitle}</span>
+            <div className="flex flex-wrap gap-2">
+              <Link href={localePath("/compress-image-to-50kb", locale)} className="rounded-lg border border-[#b9d9c9] bg-white px-3 py-1.5 text-xs font-semibold text-[#087f6b] transition hover:border-[#087f6b]">
+                {t.compress50kbLink}
+              </Link>
+              <Link href={localePath("/compress-image-to-100kb", locale)} className="rounded-lg border border-[#b9d9c9] bg-white px-3 py-1.5 text-xs font-semibold text-[#087f6b] transition hover:border-[#087f6b]">
+                {t.compress100kbLink}
+              </Link>
+            </div>
           </div>
         </section>
       </main>

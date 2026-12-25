@@ -4,6 +4,9 @@ import { addedLocales, isLocale, type Locale } from "./config";
 /** Pages available in Spanish, Brazilian Portuguese and Japanese. Chinese availability is listed separately below. */
 export const multilingualRoutes = ["/", "/compress-image-to-50kb", "/compress-image-to-100kb", "/heic-to-jpg", "/images-to-pdf", "/batch-workflow", "/pad-image", "/mosaic-image", "/watermark-image", "/resize-image", "/crop-image", "/convert-image", "/stitch-images", "/faq", "/about", "/tools", "/guide", ...guideSlugs.map(slug => `/guides/${slug}`)] as const;
 
+export const passportIntlLocales = ["es", "ja"] as const;
+export const passportRoutes = ["/passport-photo", ...passportSpecSlugs.map((slug) => `/passport-photo/${slug}`)] as const;
+
 
 export const localizedEnglishRoutes = [
   "/heic-to-jpg", "/images-to-pdf", "/batch-workflow",
@@ -61,6 +64,7 @@ export const englishRoutes = [...localizedEnglishRoutes, ...englishOnlyRoutes] a
 export const localizedRoutes = [
   ...localizedEnglishRoutes.map((route) => toLocalizedPath(route)),
   ...addedLocales.flatMap(locale => multilingualRoutes.map(route => localePath(route, locale))),
+  ...passportIntlLocales.flatMap(locale => passportRoutes.map(route => localePath(route, locale))),
 ];
 
 export function hasLocalizedVersion(pathname: string) {
@@ -106,6 +110,9 @@ export function hasLocalePage(pathname: string, locale: Locale) {
   const path = stripLocale(pathname);
   if (locale === "en") return (englishRoutes as readonly string[]).includes(path);
   if (locale === "zh") return hasLocalizedVersion(path);
+  if ((passportIntlLocales as readonly string[]).includes(locale) && (passportRoutes as readonly string[]).includes(path)) {
+    return true;
+  }
   return (multilingualRoutes as readonly string[]).includes(path);
 }
 

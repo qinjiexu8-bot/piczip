@@ -4,7 +4,8 @@ import { Header } from "@/components/site/Header";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { ToolIntro } from "@/components/site/ToolIntro";
 import { PassportPhotoApp } from "./PassportPhotoApp";
-import { passportSpecs, type PassportLocale, type PassportSpec } from "@/lib/passport-photo/specs";
+import { localePath } from "@/lib/i18n/routes";
+import { getPassportSpecCopy, passportSpecs, type PassportLocale, type PassportSpec } from "@/lib/passport-photo/specs";
 
 const labels = {
   en: {
@@ -21,6 +22,8 @@ const labels = {
     faqTitle: "Frequently asked questions",
     otherSpecs: "Other popular passport & exam specs",
     stepWord: "Step",
+    compress50kb: "Compress Photo to 50 KB",
+    compress100kb: "Compress Photo to 100 KB",
   },
   zh: {
     hub: "证件照与签证照",
@@ -36,6 +39,42 @@ const labels = {
     faqTitle: "常见问题",
     otherSpecs: "其他热门国家签证与考试规格",
     stepWord: "步骤",
+    compress50kb: "图片压缩到 50 KB",
+    compress100kb: "图片压缩到 100 KB",
+  },
+  es: {
+    hub: "Foto Pasaporte y Carné",
+    specsTitle: "Especificaciones oficiales",
+    physical: "Tamaño físico",
+    pixels: "Píxeles digitales",
+    dpi: "Resolución de impresión",
+    head: "Proporción de cabeza",
+    bg: "Fondo requerido",
+    fileLimit: "Límite de tamaño",
+    stepsTitle: "Cómo crear esta foto en 3 pasos",
+    tipsTitle: "Motivos comunes de rechazo y consejos",
+    faqTitle: "Preguntas frecuentes",
+    otherSpecs: "Otros formatos populares de pasaporte y examen",
+    stepWord: "Paso",
+    compress50kb: "Comprimir imagen a 50 KB",
+    compress100kb: "Comprimir imagen a 100 KB",
+  },
+  ja: {
+    hub: "証明写真・ビザ写真",
+    specsTitle: "公式サイズ・規格一覧",
+    physical: "印刷サイズ",
+    pixels: "デジタル解像度",
+    dpi: "印刷解像度",
+    head: "頭長比率",
+    bg: "背景色",
+    fileLimit: "ファイルサイズ制限",
+    stepsTitle: "3 ステップで証明写真を作成",
+    tipsTitle: "却下されやすいポイントと撮影のコツ",
+    faqTitle: "よくある質問",
+    otherSpecs: "その他の人気パスポート・試験規格",
+    stepWord: "ステップ",
+    compress50kb: "画像を 50 KB に圧縮",
+    compress100kb: "画像を 100 KB に圧縮",
   },
 };
 
@@ -46,9 +85,9 @@ export function PassportPhotoSpecPage({
   locale: PassportLocale;
   spec: PassportSpec;
 }) {
-  const c = spec.copy[locale];
+  const c = getPassportSpecCopy(spec, locale);
   const l = labels[locale];
-  const prefix = locale === "zh" ? "/zh/passport-photo" : "/passport-photo";
+  const prefix = localePath("/passport-photo", locale);
   const sizeLimitText = spec.minKb ? `${spec.minKb} – ${spec.maxKb} KB (JPG)` : `≤ ${spec.maxKb} KB (JPG)`;
   const related = passportSpecs.filter((item) => item.slug !== spec.slug).slice(0, 8);
 
@@ -176,10 +215,12 @@ export function PassportPhotoSpecPage({
           <div className="task-links">
             {related.map((item) => (
               <Link key={item.slug} href={`${prefix}/${item.slug}`}>
-                {item.copy[locale].shortLabel}
+                {getPassportSpecCopy(item, locale).shortLabel}
               </Link>
             ))}
             <Link href={prefix}>{l.hub}</Link>
+            <Link href={localePath("/compress-image-to-50kb", locale)}>{l.compress50kb}</Link>
+            <Link href={localePath("/compress-image-to-100kb", locale)}>{l.compress100kb}</Link>
           </div>
         </section>
       </main>

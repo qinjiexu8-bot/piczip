@@ -24,20 +24,20 @@ export default function Page() {
       breadcrumbLabel="Compress to 50KB"
       relatedGuides={[
         {
+          label: "Free Passport, Visa & Exam Photo Maker (300 DPI + Exact KB)",
+          href: "/passport-photo",
+        },
+        {
+          label: "India PAN Card (10–50KB) & SSC Exam (20–50KB) Photo Maker",
+          href: "/passport-photo/india-pan-card",
+        },
+        {
           label: "Guide: compress a passport or ID photo to 50KB",
           href: "/guides/compress-passport-photo-to-50kb",
         },
         {
           label: "Guide: compress an image to 100KB without uploading",
           href: "/guides/compress-image-to-100kb-without-uploading",
-        },
-        {
-          label: "Guide: resize images by pixels before compressing",
-          href: "/guides/resize-images-by-pixels-or-percentage",
-        },
-        {
-          label: "Need to crop an ID photo first? Open Crop Image",
-          href: "/crop-image",
         },
       ]}
     />

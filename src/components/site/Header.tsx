@@ -20,8 +20,9 @@ export function Header() {
   const header = useRef<HTMLElement>(null);
   const guideActive = normalized === "/guide" || normalized.startsWith("/guides/");
   const passportActive = normalized === "/passport-photo" || normalized.startsWith("/passport-photo/");
-  const passportHref = locale === "zh" ? "/zh/passport-photo" : "/passport-photo";
-  const passportLabel = locale === "zh" ? "证件照" : "Passport Photo";
+  const passportHref = locale === "zh" || locale === "es" || locale === "ja" ? localePath("/passport-photo", locale) : "/passport-photo";
+  const passportLabel =
+    locale === "zh" ? "证件照" : locale === "es" ? "Foto Pasaporte" : locale === "ja" ? "証明写真" : "Passport Photo";
   const directoryActive = normalized === "/tools" || tools.slice(3).some(tool => isToolActive(normalized, tool.path));
 
   const closeMenus = () => header.current?.querySelectorAll<HTMLDetailsElement>(".nav-disclosure[open]").forEach(menu => menu.removeAttribute("open"));
