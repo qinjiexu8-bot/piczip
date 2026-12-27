@@ -34,6 +34,9 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
   },
+  other: {
+    "google-adsense-account": "ca-pub-1642154997659311",
+  },
 };
 
 export default function RootLayout({
