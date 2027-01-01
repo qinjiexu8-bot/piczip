@@ -54,8 +54,8 @@ export function GuideArticlePage({
     datePublished: publishedAt,
     dateModified: modifiedAt ?? ((descriptions as Record<string, string>)[path] ? "2026-10-29" : verifiedAt),
     author: {
-      "@type": "Organization",
-      name: "PicZip",
+      "@type": "Person",
+      name: "Jerry",
       url: absoluteUrl(aboutPath),
     },
     publisher: {
@@ -104,7 +104,7 @@ export function GuideArticlePage({
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600">
               <span>
                 {t.by}
-                <Link className="font-bold text-foreground" href={aboutPath}>PicZip</Link>
+                <Link className="font-bold text-foreground" href={aboutPath}>Jerry</Link>
               </span>
               <span>
                 {t.published}

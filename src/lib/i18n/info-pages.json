@@ -20,6 +20,10 @@
     ],
     "aboutSections": [
       [
+        "Who runs PicZip",
+        "PicZip is built and maintained by Jerry, an independent developer who makes small, single-purpose web tools. The guides on this site are written from hands-on tests with the tools themselves — the file sizes and quality numbers in them come from real sample images run through PicZip, not copied from elsewhere. If a guide is wrong or a tool misbehaves, write to support@piczip.app and Jerry reads it."
+      ],
+      [
         "What you can do",
         "Compress JPG, PNG and WebP with a target file size; resize by pixels or percentage; crop, rotate and flip; convert formats; join images horizontally or vertically; and add text or logo watermarks. Choose the tool that matches the next step in your work. Add borders or expand the canvas without cropping, and pixelate or cover selected areas. HEIC conversion, image-to-PDF export and saved automatic workflows are also available."
       ],
@@ -90,6 +94,10 @@
       "自动处理流程"
     ],
     "aboutSections": [
+      [
+        "谁在运营 PicZip",
+        "PicZip 由独立开发者 Jerry 构建和维护，他专注于做小而专的网页工具。站内指南基于对工具本身的实际测试撰写——文中的文件大小和质量数据来自用 PicZip 真实处理过的样本图片，不是抄来的。如果指南有误或工具出问题，写邮件到 support@piczip.app，Jerry 会亲自看。"
+      ],
       [
         "现在可以做什么",
         "为 JPG、PNG 和 WebP 设置目标大小并压缩；按像素或比例调整尺寸；裁剪、旋转与翻转；转换格式；横向或纵向拼接；添加文字或 Logo 水印。根据当前任务选择工具即可。 为图片补边或扩展画布，手动选择区域添加马赛克或实色遮挡。 还支持 HEIC 照片转换、图片转 PDF，以及保存并自动执行处理流程。"
@@ -162,6 +170,10 @@
     ],
     "aboutSections": [
       [
+        "Quién mantiene PicZip",
+        "PicZip está creado y mantenido por Jerry, un desarrollador independiente que hace herramientas web pequeñas y especializadas. Las guías de este sitio se escriben a partir de pruebas reales con las propias herramientas: los tamaños y cifras de calidad proceden de imágenes de ejemplo procesadas con PicZip, no de textos copiados. Si una guía tiene un error o una herramienta falla, escribe a support@piczip.app; Jerry lo lee personalmente."
+      ],
+      [
         "Qué puedes hacer",
         "Comprime JPG, PNG y WebP con un tamaño de archivo objetivo; redimensiona por píxeles o porcentaje; recorta, gira y voltea; convierte formatos; une imágenes horizontal o verticalmente; y añade texto o un logotipo como marca de agua. Elige la herramienta que necesites para cada paso. Añade bordes o amplía el lienzo sin recortar; pixela o cubre las zonas que selecciones. También puedes convertir HEIC, crear PDF y guardar flujos automáticos."
       ],
@@ -233,6 +245,10 @@
     ],
     "aboutSections": [
       [
+        "Quem mantém o PicZip",
+        "O PicZip é criado e mantido por Jerry, um desenvolvedor independente que faz ferramentas web pequenas e especializadas. Os guias deste site são escritos a partir de testes reais com as próprias ferramentas: os tamanhos e números de qualidade vêm de imagens de exemplo processadas no PicZip, não de textos copiados. Se um guia estiver errado ou uma ferramenta falhar, escreva para support@piczip.app; o Jerry lê pessoalmente."
+      ],
+      [
         "O que você pode fazer",
         "Comprima JPG, PNG e WebP com um tamanho de arquivo desejado; redimensione por pixels ou porcentagem; recorte, gire e espelhe; converta formatos; junte imagens na horizontal ou vertical; e adicione texto ou um logotipo como marca-d’água. Escolha a ferramenta adequada para cada etapa. Adicione bordas ou amplie a tela sem cortar; pixelize ou cubra as áreas selecionadas. Também é possível converter HEIC, criar PDF e salvar fluxos automáticos."
       ],
@@ -303,6 +319,10 @@
       "自動ワークフロー"
     ],
     "aboutSections": [
+      [
+        "PicZipの運営者",
+        "PicZipは、小さく単機能なWebツールを作る個人開発者Jerryが構築・運営しています。本サイトのガイドは、ツール自体を実際にテストした結果に基づいて書かれています。掲載されているファイルサイズや品質の数値は、PicZipで実際に処理したサンプル画像から得たもので、他所からの転載ではありません。ガイドの誤りやツールの不具合があれば support@piczip.app までご連絡ください。Jerry本人が読みます。"
+      ],
       [
         "できること",
         "JPG・PNG・WebPを目標ファイルサイズに合わせて圧縮し、ピクセル数や割合でサイズを変更できます。切り抜き・回転・反転、形式変換、横方向や縦方向の結合、文字やロゴの透かしにも対応しています。作業に合わせてツールを選んでください。 画像に余白を追加してキャンバスを拡張し、選択した領域にモザイクや塗りつぶしを適用できます。 HEIC変換、画像からPDFの作成、保存できる自動ワークフローにも対応しています。"

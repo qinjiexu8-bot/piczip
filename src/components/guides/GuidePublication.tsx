@@ -14,7 +14,7 @@ export function GuidePublication({locale, path, title, description}: {locale:Loc
   const url = absoluteUrl(localePath(path, locale));
   const about = localizedHref(localePath(path, locale), "/about");
   const t = labels[locale];
-  const author = { "@type": "Organization", name: "PicZip", url: absoluteUrl(about) };
+  const author = { "@type": "Person", name: "Jerry", url: absoluteUrl(about) };
   const schema = {
     "@context": "https://schema.org", "@type": "Article", "@id": `${url}#article`,
     headline: title, description, url, mainEntityOfPage: { "@type": "WebPage", "@id": url },
@@ -24,7 +24,7 @@ export function GuidePublication({locale, path, title, description}: {locale:Loc
   const format = (date:string) => new Intl.DateTimeFormat(languageTags[locale], {year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}).format(new Date(`${date}T00:00:00Z`));
   return <>
     <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-500" data-guide-publication>
-      <span>{t[0]} <Link className="font-medium text-teal-700" href={about}>PicZip</Link></span>
+      <span>{t[0]} <Link className="font-medium text-teal-700" href={about}>Jerry</Link></span>
       <span>{t[1]} <time dateTime={dates.published}>{format(dates.published)}</time></span>
       <span>{t[2]} <time dateTime={dates.modified}>{format(dates.modified)}</time></span>
     </div>
